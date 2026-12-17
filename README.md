@@ -1,70 +1,71 @@
-# Portfolio with a no-code dashboard
+# Sabahudin Shinwari: Portfolio
 
-A fast portfolio website. You change everything from your own dashboard at `/admin`: text, photos, projects, certificates, colours and section order. No coding is needed after setup.
+My personal portfolio, with a dashboard for updating it without code and a K-Means clustering demo that runs in the browser.
 
-Built with Next.js, React, TypeScript and Tailwind CSS.
+**[View the live site](https://sabahudin-shinwari.vercel.app)**
 
-## Set up (about 20 minutes, once)
+![Portfolio preview](https://sabahudin-shinwari.vercel.app/opengraph-image)
 
-You need a free GitHub account and a free Vercel account. Sign in to Vercel with GitHub.
+## Features
 
-### 1. Put the files on GitHub
-1. On GitHub, press **New repository**. Name it `portfolio`, then press **Create repository**.
-2. Choose **uploading an existing file**.
-3. Unzip this folder on your computer and open it. Select everything inside it and drag it into the GitHub page.
-4. Press **Commit changes**.
+- **Live K-Means demo:** choose the number of groups, watch the centres move, and compare results with an elbow chart and silhouette score. The algorithm is written in TypeScript without a machine learning library.
+- **No-code dashboard:** add, edit, hide and reorder content, upload images and PDFs, preview changes, and restore any of the last 15 versions.
+- **Project pages:** every project has its own page.
+- **Search ready:** sitemap, page descriptions and structured profile data.
+- **Accessible design:** dark and light modes, mobile layout, keyboard support and reduced motion.
 
-`package.json` must be at the top level of the repository, not inside another folder.
+## Built with
 
-### 2. Put the site online
-1. On Vercel, press **Add New**, then **Project**, and import the `portfolio` repository.
-2. Set the project name to your own name, such as `firstname-lastname`. This becomes your address: `firstname-lastname.vercel.app`.
-3. Open **Environment Variables** and add:
-   - Name: `ADMIN_PASSWORD`
-   - Value: a new password with at least 12 characters. Do not use a password from another site.
-4. Press **Deploy**.
+| Area | Tools |
+| --- | --- |
+| Front end | Next.js, React, TypeScript, Tailwind CSS |
+| Content checks | Zod |
+| Storage | Vercel Blob |
+| Hosting | Vercel |
 
-### 3. Connect storage, so the dashboard can save
-1. In your Vercel project, open **Storage**.
-2. Press **Create Storage**, choose **Blob**, then **Continue**.
-3. Set the access to **Public**. This matters: pictures do not show with Private.
-4. Press **Create**.
-5. Open **Deployments**, open the menu of the newest one and press **Redeploy**.
+## How it works
 
-### 4. Use the dashboard
-Open `your-address.vercel.app/admin` and sign in. Change something, press **Preview**, then **Publish**. The site updates straight away.
+1. The dashboard checks each change and saves it as a new version in Vercel Blob.
+2. Publishing clears the cached pages, so visitors see the update straight away.
+3. The dashboard is protected by a password and a signed session cookie.
 
-### 5. Appear on Google
-Open **Google** in the dashboard and follow the steps there.
+## Project structure
 
-## Good to know
+| Folder | What is inside |
+| --- | --- |
+| `app` | Pages and server routes |
+| `components/site` | Public website |
+| `components/admin` | Dashboard |
+| `lib` | Content rules, storage, sign-in and K-Means |
+| `content` | Starting content |
 
-- **Undo a mistake:** open **Backup and history** and load an earlier version. The newest 15 are kept.
-- **Forgot the password:** change `ADMIN_PASSWORD` in Vercel under Settings, Environment Variables, then redeploy.
-- **Everything published is public.** Do not upload ID documents, passports or other people's contact details.
-- **Free limits:** Vercel's free plan is for personal, non-commercial sites. Blob storage includes 1 GB. If you go over a free limit, storage pauses instead of charging you.
+## Run it locally
 
-## Share this with someone else
+You need Node.js 20.9 or newer.
 
-Give them the blank template zip, not this one if it holds your details. They follow the same steps with their own GitHub and Vercel accounts. Their site, password and content are separate from yours.
-
-## Run it on your own computer (optional)
-
-Install Node.js 20.9 or newer, then in this folder:
-
-```
+```bash
+git clone https://github.com/SabahudinShinwari/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For the dashboard, copy `.env.example` to `.env.local` and set `ADMIN_PASSWORD`. Changes made here are saved in the `.data` folder and do not affect the live site.
+Open http://localhost:3000. To use the dashboard at `/admin`, copy `.env.example` to `.env.local` and set `ADMIN_PASSWORD` to at least 12 characters.
 
-## Where things are
+## Deploy your own
 
-| Folder | What is inside |
-| --- | --- |
-| `app` | Pages and the dashboard's server code |
-| `components/site` | The public website |
-| `components/admin` | The dashboard |
-| `lib` | Content rules, storage, sign-in and the K-Means code |
-| `content` | The content the site starts with |
+1. Import the repository into Vercel and add the `ADMIN_PASSWORD` environment variable.
+2. Create a Vercel Blob store with **Public** access and connect it to the project.
+3. Redeploy, then sign in at `/admin` and replace the content with your own.
+
+## About this project
+
+Developed with AI assistance (Claude). The content, project work and deployment are mine.
+
+## Contact
+
+**Sabahudin Shinwari**, Computer Science student majoring in Data Science
+
+- Website: https://sabahudin-shinwari.vercel.app
+- LinkedIn: https://www.linkedin.com/in/sabahudinshinwari
+- Email: sabahudinshinwari@gmail.com
