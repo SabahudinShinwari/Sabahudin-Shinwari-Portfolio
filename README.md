@@ -44,8 +44,8 @@ My personal portfolio, with a dashboard for updating it without code and a K-Mea
 You need Node.js 20.9 or newer.
 
 ```bash
-git clone https://github.com/SabahudinShinwari/portfolio.git
-cd portfolio
+git clone https://github.com/SabahudinShinwari/Sabahudin-Shinwari-Portfolio.git
+cd Sabahudin-Shinwari-Portfolio
 npm install
 npm run dev
 ```
