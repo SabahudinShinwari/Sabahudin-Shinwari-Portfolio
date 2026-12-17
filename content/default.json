@@ -1,0 +1,570 @@
+{
+  "profile": {
+    "name": "Sabahudin Shinwari",
+    "headline": "Data science undergraduate who builds the software around the model",
+    "intro": "I study Computer Science at Albukhary International University in Malaysia, majoring in Data Science. I work with machine learning models and build the full stack applications that put them to use.",
+    "photo": "/images/profile.webp",
+    "location": "Kedah, Malaysia",
+    "email": "sabahudinshinwari@gmail.com",
+    "phone": "+60 11-5965 9748",
+    "showPhone": true,
+    "github": "https://github.com/SabahudinShinwari",
+    "linkedin": "https://www.linkedin.com/in/sabahudinshinwari",
+    "resume": "/files/Sabahudin_Shinwari_Resume.pdf",
+    "cv": "/files/Sabahudin_Shinwari_CV.pdf"
+  },
+  "about": {
+    "text": "My work sits between data science and software engineering. I have used a trained scikit-learn model to flag phishing links, segmented customers with K-Means, and built web applications with Django, Flask, React and Node.js.\n\nI co-authored a systematic literature review that our team presented at an international conference, reached the final of an international web technology competition, and have been on the Dean's List twice. Before university I finished first in my school and volunteered there as a teacher."
+  },
+  "contact": {
+    "heading": "Looking for an internship in data science, AI or software development",
+    "text": "If you have a role, a research idea or a project in mind, email is the quickest way to reach me."
+  },
+  "lab": {
+    "intro": "K-Means is the method behind my customer segmentation project. Choose how many groups to look for, run it, and watch the centres settle. Click the plot to add your own points.",
+    "note": "These are sample points made in your browser. In my project, the elbow method pointed to 5 customer groups, with a silhouette score of 0.554."
+  },
+  "skills": [
+    {
+      "name": "Data science and AI",
+      "items": [
+        "Machine learning",
+        "scikit-learn",
+        "K-Means clustering",
+        "Model evaluation",
+        "Data analysis"
+      ]
+    },
+    {
+      "name": "Programming languages",
+      "items": [
+        "Python",
+        "SQL",
+        "JavaScript",
+        "TypeScript",
+        "Java",
+        "C",
+        "C++",
+        "PHP"
+      ]
+    },
+    {
+      "name": "Web development",
+      "items": [
+        "Django",
+        "Flask",
+        "React",
+        "Vite",
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "HTML5",
+        "CSS3"
+      ]
+    },
+    {
+      "name": "Databases",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "SQL Server"
+      ]
+    },
+    {
+      "name": "Research",
+      "items": [
+        "Systematic literature review",
+        "Academic writing",
+        "Conference presentation"
+      ]
+    },
+    {
+      "name": "Software engineering",
+      "items": [
+        "Requirements analysis",
+        "SRS documentation",
+        "UML",
+        "System design"
+      ]
+    },
+    {
+      "name": "Tools and platforms",
+      "items": [
+        "Git",
+        "GitHub",
+        "Anaconda",
+        "PyCharm",
+        "VS Code",
+        "Vercel",
+        "Render",
+        "Neon",
+        "XAMPP",
+        "Eclipse",
+        "Code::Blocks",
+        "Dev-C++"
+      ]
+    },
+    {
+      "name": "Working with people",
+      "items": [
+        "Leadership",
+        "Communication",
+        "Public speaking",
+        "Critical thinking",
+        "Problem solving",
+        "Project management",
+        "Teamwork"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "QRShield AI",
+      "category": "Data science",
+      "context": "",
+      "summary": "A security workspace that encrypts messages inside QR codes and uses a trained model to flag phishing links before you open them.",
+      "points": [
+        "Integrated a trained machine learning model with offline URL inspection to detect phishing patterns.",
+        "Built password-protected QR code generation, scanning and decryption with AES-256-GCM encryption.",
+        "Deployed the front end and back end publicly as a working full stack product."
+      ],
+      "tech": [
+        "Python",
+        "scikit-learn",
+        "Flask",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Vercel",
+        "Render"
+      ],
+      "image": "/images/qrshield.webp",
+      "github": "https://github.com/SabahudinShinwari/QRShield-AI",
+      "demo": "https://qr-shield-ai-g8wo.vercel.app",
+      "featured": true
+    },
+    {
+      "title": "AIU Gym Membership System",
+      "category": "Software engineering",
+      "context": "Independent student demo, not an official university service",
+      "summary": "An online route from gym application to digital membership card, with separate steps for students, finance and student affairs.",
+      "points": [
+        "Built a full stack demo application that covers registration, payment checks and approval.",
+        "Added role-based access, receipt upload and status tracking.",
+        "Created digital membership cards with QR verification and PDF download, and a rule-based FAQ assistant."
+      ],
+      "tech": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "JavaScript",
+        "Neon",
+        "Vercel"
+      ],
+      "image": "/images/gym.webp",
+      "github": "https://github.com/SabahudinShinwari/AIU-Gym-Membership-System",
+      "demo": "https://aiu-gym-membership-system.vercel.app/",
+      "featured": true
+    },
+    {
+      "title": "Customer Segmentation with K-Means",
+      "category": "Data science",
+      "context": "Built after completing Machine Learning Using Python",
+      "summary": "Grouped customers into 5 personas and measured how well separated the groups are.",
+      "points": [
+        "Used the elbow method to choose the number of groups.",
+        "Segmented customers into 5 personas with K-Means.",
+        "Checked cluster quality with silhouette analysis, which scored 0.554."
+      ],
+      "tech": [
+        "Python",
+        "Machine learning"
+      ],
+      "image": "",
+      "github": "",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "Library Management System",
+      "category": "Software engineering",
+      "context": "DecodeLabs internship",
+      "summary": "Borrowing, returns and book records, with separate dashboards for administrators and members.",
+      "points": [
+        "Built administrator and user dashboards, book and member management, borrowing and returns.",
+        "Developed a RESTful API with login, password reset, input validation and error handling."
+      ],
+      "tech": [
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "image": "",
+      "github": "https://github.com/SabahudinShinwari/Project3_Library_Management_System",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "Student Management System",
+      "category": "Software engineering",
+      "context": "DecodeLabs internship",
+      "summary": "A responsive application to add, view, update and delete student records through a RESTful API.",
+      "points": [
+        "Built the interface, the REST API and the MySQL database behind it."
+      ],
+      "tech": [
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "image": "",
+      "github": "https://github.com/SabahudinShinwari/Project2_Student_Management_System",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "AIU Moodle LMS",
+      "category": "Requirements and design",
+      "context": "University coursework",
+      "summary": "A Software Requirements Specification and system design for the university learning platform.",
+      "points": [
+        "Wrote the requirements specification and the system design documentation."
+      ],
+      "tech": [
+        "SRS",
+        "System design"
+      ],
+      "image": "",
+      "github": "",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "Food Ordering System",
+      "category": "Requirements and design",
+      "context": "University coursework",
+      "summary": "A requirements engineering project modelled with UML.",
+      "points": [
+        "Analysed the requirements and documented the system with UML."
+      ],
+      "tech": [
+        "UML",
+        "Requirements analysis"
+      ],
+      "image": "",
+      "github": "",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "title": "100 Days of Python",
+      "category": "Software engineering",
+      "context": "Self-study",
+      "summary": "Exercises and small programs from a 100-day Python course, including a Rock-Paper-Scissors game.",
+      "points": [
+        "Practised Python through daily exercises and mini-projects."
+      ],
+      "tech": [
+        "Python"
+      ],
+      "image": "",
+      "github": "https://github.com/SabahudinShinwari/100-Days-of-Python",
+      "demo": "",
+      "featured": false
+    }
+  ],
+  "research": [
+    {
+      "title": "Securing Social Innovation: Cybersecurity and the Digital Transformation of Social Enterprises",
+      "kind": "Systematic literature review",
+      "venue": "International Social Business Conference and Exhibition (ISBCE 2026)",
+      "date": "13 to 15 October 2026",
+      "place": "Alor Setar, Malaysia",
+      "authors": "A. Mahboob, Q. Omerkhel, M. Mangal, S. Shinwari and A. K. Wadan",
+      "summary": "Co-authored and presented in a team of five.",
+      "image": "/images/cert-isbce.webp",
+      "link": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Full Stack Development Intern",
+      "org": "DecodeLabs",
+      "place": "Remote",
+      "date": "Jul 2026 to Aug 2026",
+      "points": [
+        "Developed a responsive portfolio website, a Student Management System and a Library Management System.",
+        "Built REST API back ends with Node.js and Express.js and connected them to MySQL databases.",
+        "Implemented user authentication, password reset by email, and separate administrator and user functions."
+      ],
+      "link": ""
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Computer Science (Hons.), Major in Data Science",
+      "org": "Albukhary International University",
+      "place": "Malaysia",
+      "date": "2024 to present",
+      "points": [
+        "Dean's List in Year 1 Semester 1 and Year 1 Semester 3."
+      ],
+      "link": ""
+    },
+    {
+      "title": "High School Diploma",
+      "org": "Al-Fatha High School",
+      "place": "Afghanistan",
+      "date": "2017 to 2020",
+      "points": [
+        "Finished first in the school with 1596 out of 1600 marks in Grade 12."
+      ],
+      "link": ""
+    },
+    {
+      "title": "Diploma in English Language",
+      "org": "Noor Institute of English Language",
+      "place": "Afghanistan",
+      "date": "2015 to 2017",
+      "points": [],
+      "link": ""
+    }
+  ],
+  "volunteering": [
+    {
+      "title": "Secretary",
+      "org": "Afghan Students Community, Albukhary International University",
+      "place": "Malaysia",
+      "date": "Mar 2025 to Mar 2026",
+      "points": [
+        "Managed meeting records, official documents and correspondence.",
+        "Coordinated student activities and community events."
+      ],
+      "link": ""
+    },
+    {
+      "title": "Facilitator, National Level STEM Carnival 2024",
+      "org": "Albukhary International University",
+      "place": "Alor Setar, Malaysia",
+      "date": "Oct 2024",
+      "points": [
+        "Encouraged students to explore STEM and received a Certificate of Appreciation from the Ministry of Education Malaysia."
+      ],
+      "link": ""
+    },
+    {
+      "title": "Computer Operator and Administrative Officer",
+      "org": "Bahedagh Helping Community",
+      "place": "Afghanistan",
+      "date": "Jan 2022 to Dec 2022",
+      "points": [
+        "Performed data entry, maintained records and supported community programmes."
+      ],
+      "link": ""
+    },
+    {
+      "title": "Volunteer Teacher",
+      "org": "Al-Fatha High School",
+      "place": "Afghanistan",
+      "date": "Sep 2020 to Aug 2021",
+      "points": [
+        "Delivered lessons, supported students' learning, and prepared lesson plans and materials."
+      ],
+      "link": ""
+    }
+  ],
+  "awards": [
+    {
+      "title": "Finalist, International Web Tech Competition",
+      "org": "Gayatama 5, Surabaya State University",
+      "date": "Oct 2026",
+      "image": "/images/cert-webtech.webp",
+      "link": ""
+    },
+    {
+      "title": "Dean's List, two semesters",
+      "org": "School of Computing and Informatics, Albukhary International University",
+      "date": "Year 1, Semesters 1 and 3",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Top student of the school",
+      "org": "Al-Fatha High School, 1596 out of 1600 marks",
+      "date": "2020",
+      "image": "",
+      "link": ""
+    }
+  ],
+  "certificates": [
+    {
+      "title": "AI, Cybersecurity and Quantum Technologies",
+      "org": "Society for Intelligent Systems, 5-day international programme",
+      "date": "Sep 2026",
+      "image": "/images/cert-fdp.webp",
+      "link": ""
+    },
+    {
+      "title": "Machine Learning Using Python",
+      "org": "Simplilearn SkillUp",
+      "date": "Sep 2026",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Full Stack Development Virtual Internship",
+      "org": "DecodeLabs",
+      "date": "Aug 2026",
+      "image": "/images/cert-decodelabs.webp",
+      "link": ""
+    },
+    {
+      "title": "How to Become an AI-Powered Full Stack Developer in 2026",
+      "org": "Simplilearn masterclass",
+      "date": "Jun 2026",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Full Stack Developer Course",
+      "org": "Simplilearn SkillUp",
+      "date": "Jun 2026",
+      "image": "/images/cert-fullstack.webp",
+      "link": ""
+    },
+    {
+      "title": "From Reading 3 Papers to Building Your First Research Project",
+      "org": "ProgramMatrix 3ZERO Club workshop",
+      "date": "Jun 2026",
+      "image": "/images/cert-research-workshop.webp",
+      "link": ""
+    },
+    {
+      "title": "Introduction to the Fundamentals of Databases",
+      "org": "Simplilearn SkillUp",
+      "date": "Nov 2025",
+      "image": "/images/cert-databases.webp",
+      "link": ""
+    },
+    {
+      "title": "One-Month Mentorship Program",
+      "org": "A's Bridge",
+      "date": "",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "IELTS Preparation",
+      "org": "Language Center, one-year programme",
+      "date": "",
+      "image": "",
+      "link": ""
+    }
+  ],
+  "languages": [
+    {
+      "name": "Pashto",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Professional"
+    },
+    {
+      "name": "Dari",
+      "level": "Professional"
+    },
+    {
+      "name": "Malay",
+      "level": "Basic"
+    },
+    {
+      "name": "Turkish",
+      "level": "Basic"
+    }
+  ],
+  "custom": [],
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Projects",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "lab",
+      "title": "Try K-Means yourself",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "experience",
+      "title": "Work experience",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "awards",
+      "title": "Awards",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "volunteering",
+      "title": "Leadership and volunteering",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "visible": true,
+      "nav": false
+    }
+  ],
+  "look": {
+    "palette": "navy",
+    "mode": "dark"
+  },
+  "seo": {
+    "title": "Sabahudin Shinwari, data science and full stack developer",
+    "description": "Portfolio of Sabahudin Shinwari, a Computer Science student majoring in Data Science at Albukhary International University, Malaysia. Machine learning, research and full stack projects.",
+    "googleVerification": ""
+  }
+}

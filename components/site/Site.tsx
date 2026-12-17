@@ -1,0 +1,197 @@
+import type { ReactNode } from "react";
+import { withSlugs, type Content } from "@/lib/schema";
+import { Header } from "./Header";
+import { Lab } from "./Lab";
+import { Projects } from "./Projects";
+import { Proof } from "./Proof";
+import { SkillMap } from "./SkillMap";
+
+/** The whole home page. The dashboard preview uses this same component, so the preview is exact. */
+export function Site({ content: c }: { content: Content }) {
+  const sections = c.sections.map((s) => ({ ...s, body: body(c, s.id) })).filter((s) => s.body);
+  const p = c.profile;
+  const mapped = c.skills.some((g) => g.items.length);
+
+  return (
+    <div id="top">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-30 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-ground">Skip to content</a>
+      <Header name={p.name} nav={sections.filter((s) => s.nav)} resume={p.resume} />
+      <main id="main">
+        <section className="wrap grid items-center gap-x-10 gap-y-12 pb-20 pt-12 lg:min-h-[calc(100svh-4.25rem)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:py-10">
+          <div>
+            <h1 className="narrow-type text-[clamp(3.4rem,1.6rem+7.4vw,7.2rem)]">{p.name}</h1>
+            {p.headline && <p className="mt-6 max-w-[26ch] text-2xl font-medium leading-snug lg:text-[1.75rem]">{p.headline}</p>}
+            {p.intro && <p className="mt-5 max-w-[54ch] text-lg text-soft">{p.intro}</p>}
+            <div className="mt-9 flex flex-wrap gap-3">
+              {p.email && <a href={`mailto:${p.email}`} className="btn btn-main">Email me</a>}
+              {p.resume && <a href={p.resume} target="_blank" rel="noopener" className="btn btn-line">Resume</a>}
+              {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn-line">GitHub</a>}
+              {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-line">LinkedIn</a>}
+            </div>
+          </div>
+          {(mapped || p.photo) && <div className="mx-auto w-full max-w-[38rem]"><SkillMap skills={c.skills} photo={p.photo} name={p.name} /></div>}
+        </section>
+
+        {sections.map((s) => (
+          <section key={s.id} id={s.id} className={`py-16 lg:py-24 ${s.id === "lab" || s.id === "research" ? "border-y border-line" : ""}`}>
+            <div className="wrap">
+              <h2 className="section-title mb-8 lg:mb-12">{s.title}</h2>
+              {s.body}
+            </div>
+          </section>
+        ))}
+
+        <Contact c={c} />
+      </main>
+    </div>
+  );
+}
+
+function body(c: Content, id: string): ReactNode {
+  switch (id) {
+    case "projects": return c.projects.length ? <Projects projects={withSlugs(c.projects)} /> : null;
+    case "lab": return <Lab intro={c.lab.intro} note={c.lab.note} />;
+    case "research": return c.research.length ? <Research items={c.research} me={c.profile.name} /> : null;
+    case "about": return c.about.text ? <Prose text={c.about.text} /> : null;
+    case "experience": return c.experience.length ? <Timeline items={c.experience} /> : null;
+    case "education": return c.education.length ? <Timeline items={c.education} /> : null;
+    case "volunteering": return c.volunteering.length ? <Timeline items={c.volunteering} /> : null;
+    case "skills": return c.skills.length ? <Skills groups={c.skills} /> : null;
+    case "awards": return c.awards.length ? <Proof items={c.awards} /> : null;
+    case "certificates": return c.certificates.length ? <Proof items={c.certificates} grid /> : null;
+    case "languages": return c.languages.length ? <Languages items={c.languages} /> : null;
+    default: {
+      const extra = c.custom.find((x) => x.id === id);
+      return extra && (extra.intro || extra.items.length) ? <Extra section={extra} /> : null;
+    }
+  }
+}
+
+function Prose({ text }: { text: string }) {
+  return (
+    <div className="flex max-w-[62ch] flex-col gap-5 text-xl leading-relaxed">
+      {text.split(/\n{2,}/).map((t, i) => <p key={i} className="whitespace-pre-line">{t}</p>)}
+    </div>
+  );
+}
+
+function Research({ items, me }: { items: Content["research"]; me: string }) {
+  const words = me.split(/\s+/);
+  const short = words.length > 1 ? `${words[0][0]}. ${words[words.length - 1]}` : me;
+  return (
+    <div className="flex flex-col gap-20">
+      {items.map((r, i) => {
+        const at = r.authors.indexOf(short);
+        return (
+          <article key={i} className={r.image ? "grid items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""}>
+            <div>
+              <h3 className="max-w-[30ch] text-[1.75rem] font-medium leading-[1.22] lg:text-[2.35rem]">{r.title}</h3>
+              <dl className="mt-8 grid max-w-[46rem] gap-x-8 gap-y-3 sm:grid-cols-[8rem_1fr]">
+                <Fact name="Type" value={r.kind} />
+                <Fact name="Presented at" value={r.venue} />
+                <Fact name="When" value={r.date} />
+                <Fact name="Where" value={r.place} />
+                <Fact name="Authors" value={at >= 0 ? <>{r.authors.slice(0, at)}<strong className="font-semibold">{short}</strong>{r.authors.slice(at + short.length)}</> : r.authors} />
+              </dl>
+              {r.summary && <p className="mt-6 max-w-[62ch]">{r.summary}</p>}
+              {r.link && <p className="mt-5 font-semibold"><a className="link" href={r.link} target="_blank" rel="noopener noreferrer">Read the paper</a></p>}
+            </div>
+            {r.image && (
+              <a href={r.image} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg border border-line bg-white transition-colors hover:border-ink">
+                <img src={r.image} alt={`Certificate for ${r.title}`} loading="lazy" className="w-full" />
+              </a>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+function Fact({ name, value }: { name: string; value: ReactNode }) {
+  if (!value) return null;
+  return <><dt className="text-soft">{name}</dt><dd className="-mt-2 sm:mt-0">{value}</dd></>;
+}
+
+function Timeline({ items }: { items: Content["experience"] }) {
+  return (
+    <ol className="flex flex-col gap-12">
+      {items.map((e, i) => (
+        <li key={i} className="grid gap-x-12 gap-y-1 lg:grid-cols-[13rem_minmax(0,1fr)]">
+          <p className="text-soft lg:pt-0.5">{e.date}</p>
+          <div className="max-w-[46rem]">
+            <h3 className="text-[1.35rem] font-semibold leading-snug">{e.title}</h3>
+            <p className="mt-1 text-soft">{[e.org, e.place].filter(Boolean).join(", ")}</p>
+            {e.points.length === 1 && <p className="mt-3">{e.points[0]}</p>}
+            {e.points.length > 1 && <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-soft">{e.points.map((t, n) => <li key={n}>{t}</li>)}</ul>}
+            {e.link && <p className="mt-3 font-semibold"><a className="link" href={e.link} target="_blank" rel="noopener noreferrer">Open link</a></p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Skills({ groups }: { groups: Content["skills"] }) {
+  return (
+    <dl className="grid gap-x-14 gap-y-9 sm:grid-cols-2">
+      {groups.filter((g) => g.items.length).map((g, i) => (
+        <div key={i}>
+          <dt className="flex items-center gap-2.5 text-xl font-semibold">
+            <span className="dot" style={{ "--c": i < 6 ? `var(--g${i + 1})` : "var(--soft)" } as React.CSSProperties} />
+            {g.name}
+          </dt>
+          <dd className="mt-2 max-w-[48ch] text-soft">{g.items.join(", ")}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Languages({ items }: { items: Content["languages"] }) {
+  return (
+    <ul className="flex flex-wrap gap-x-14 gap-y-6">
+      {items.map((l, i) => <li key={i}><span className="block text-xl font-semibold">{l.name}</span><span className="text-soft">{l.level}</span></li>)}
+    </ul>
+  );
+}
+
+function Extra({ section }: { section: Content["custom"][number] }) {
+  return (
+    <div className="flex flex-col gap-12">
+      {section.intro && <Prose text={section.intro} />}
+      {section.items.map((x, i) => (
+        <article key={i} className={x.image ? "grid items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" : "max-w-[46rem]"}>
+          {x.image && <img src={x.image} alt="" loading="lazy" className="w-full rounded-xl border border-line" />}
+          <div>
+            <h3 className="text-[1.35rem] font-semibold leading-snug">{x.title}</h3>
+            {(x.org || x.date) && <p className="mt-1 text-soft">{[x.org, x.date].filter(Boolean).join(", ")}</p>}
+            {x.text && <p className="mt-3 whitespace-pre-line">{x.text}</p>}
+            {x.link && <p className="mt-3 font-semibold"><a className="link" href={x.link} target="_blank" rel="noopener noreferrer">Open link</a></p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Contact({ c }: { c: Content }) {
+  const p = c.profile;
+  return (
+    <section id="contact" className="border-t border-line bg-surface">
+      <div className="wrap py-20 lg:py-28">
+        <h2 className="section-title max-w-[22ch]">{c.contact.heading || "Contact"}</h2>
+        {c.contact.text && <p className="mt-5 max-w-[56ch] text-lg text-soft">{c.contact.text}</p>}
+        {p.email && <p className="mt-9 break-words text-[clamp(1.2rem,0.6rem+2.6vw,1.9rem)] font-semibold"><a className="link" href={`mailto:${p.email}`}>{p.email}</a></p>}
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+          {p.phone && <li><a className="link" href={`tel:${p.phone.replace(/[^+\d]/g, "")}`}>{p.phone}</a></li>}
+          {p.linkedin && <li><a className="link" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+          {p.github && <li><a className="link" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>}
+          {p.resume && <li><a className="link" href={p.resume} target="_blank" rel="noopener">Resume (PDF)</a></li>}
+          {p.cv && <li><a className="link" href={p.cv} target="_blank" rel="noopener">Full CV (PDF)</a></li>}
+        </ul>
+        <p className="mt-16 text-soft">{p.name}{p.location && `, ${p.location}`}</p>
+      </div>
+    </section>
+  );
+}

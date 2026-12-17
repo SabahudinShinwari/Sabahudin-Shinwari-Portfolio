@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+
+/* Colours. Each palette sets a background family plus six group colours used for skills and project types. */
+:root, [data-mode="light"] {
+  --ground: #f1f5fa; --surface: #ffffff; --line: #cbd6e4; --ink: #101e33; --soft: #465a76;
+  --g1: #a86a00; --g2: #0b7d6d; --g3: #c4432f; --g4: #2f5fd0; --g5: #8b46b0; --g6: #4b7a12;
+}
+[data-mode="dark"] {
+  --ground: #0f1c30; --surface: #172740; --line: #2d4161; --ink: #ecf2fa; --soft: #adbdd2;
+  --g1: #f5b83d; --g2: #59c9b5; --g3: #ff8b7a; --g4: #86acff; --g5: #d7a1f2; --g6: #a3d262;
+}
+[data-palette="forest"] { --ground: #f2f6f2; --line: #c8d6ca; --ink: #12261c; --soft: #465f51; }
+[data-palette="forest"][data-mode="dark"] { --ground: #10241c; --surface: #183228; --line: #2e4f40; --ink: #edf6f0; --soft: #acc5b7; }
+[data-palette="plum"] { --ground: #f7f3f7; --line: #dccddd; --ink: #2a1730; --soft: #664f6c; }
+[data-palette="plum"][data-mode="dark"] { --ground: #24152b; --surface: #33203c; --line: #523a5d; --ink: #f7f0fa; --soft: #cbb6d2; }
+[data-palette="graphite"] { --ground: #f4f4f5; --line: #d3d4d8; --ink: #1e2024; --soft: #565a63; }
+[data-palette="graphite"][data-mode="dark"] { --ground: #1e2126; --surface: #2a2e35; --line: #434953; --ink: #f2f3f5; --soft: #b9bec8; }
+
+[data-mode] { color-scheme: light; }
+[data-mode="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-ground: var(--ground); --color-surface: var(--surface); --color-line: var(--line);
+  --color-ink: var(--ink); --color-soft: var(--soft);
+  --color-g1: var(--g1); --color-g2: var(--g2); --color-g3: var(--g3);
+  --color-g4: var(--g4); --color-g5: var(--g5); --color-g6: var(--g6);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--g4); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--g1); color: #101e33; }
+}
+
+@layer components {
+  .wrap { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+  .narrow-type { font-stretch: 78%; font-weight: 650; letter-spacing: -0.012em; line-height: 1.02; }
+  .section-title { font-stretch: 78%; font-weight: 650; letter-spacing: -0.01em; line-height: 1.05; font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.55rem 1.25rem; border-radius: 0.5rem; font-weight: 600; line-height: 1.2; transition: background-color 0.15s, border-color 0.15s; }
+  .btn:disabled { opacity: 0.45; }
+  .btn-main { background: var(--ink); color: var(--ground); }
+  .btn-main:hover { background: color-mix(in oklab, var(--ink) 86%, var(--ground)); }
+  .btn-line { border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-line:hover { border-color: var(--ink); }
+  .link { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 0.22em; transition: text-decoration-color 0.15s; }
+  .link:hover { text-decoration-color: currentColor; }
+  .dot { flex: none; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c, var(--soft)); }
+}
+
+/* The one page-load moment: skill points start scattered and settle into their groups. */
+@keyframes settle {
+  from { transform: translate(var(--dx), var(--dy)); fill: var(--soft); }
+  30% { fill: var(--soft); }
+}
+@keyframes appear { from { opacity: 0; } }
+.map-point { animation: settle 1.5s cubic-bezier(0.5, 0, 0.1, 1) both; animation-delay: var(--wait); }
+.map-name { font-size: 23px; }
+@media (max-width: 40rem) { .map-name { font-size: 28px; } }
+.map-name { animation: appear 0.5s 1.5s both; }
+
+.lab-move { transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.lab-point { transition: fill 0.25s; }
+
+dialog::backdrop { background: rgb(6 12 22 / 0.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .map-point, .map-name { font-size: 23px; }
+@media (max-width: 40rem) { .map-name { font-size: 28px; } }
+.map-name { animation: none; }
+  .lab-move, .lab-point, .btn, .link { transition: none; }
+}
+@media print { header, .no-print { display: none !important; } }

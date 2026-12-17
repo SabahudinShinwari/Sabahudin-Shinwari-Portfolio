@@ -1,0 +1,202 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "headline": "Say what you do in one clear line",
+    "intro": "Two or three sentences about who you are, where you study or work, and what you like to build.",
+    "photo": "",
+    "location": "City, Country",
+    "email": "you@example.com",
+    "phone": "",
+    "showPhone": false,
+    "github": "",
+    "linkedin": "",
+    "resume": "",
+    "cv": ""
+  },
+  "about": {
+    "text": "Tell visitors a little more about your background, what you have done, and what you want to do next."
+  },
+  "contact": {
+    "heading": "Say what you are looking for",
+    "text": "Tell people the best way to reach you."
+  },
+  "lab": {
+    "intro": "K-Means finds groups in data. Choose how many groups to look for, run it, and watch the centres settle. Click the plot to add your own points.",
+    "note": "These are sample points made in your browser."
+  },
+  "skills": [
+    {
+      "name": "Group one",
+      "items": [
+        "Skill A",
+        "Skill B",
+        "Skill C",
+        "Skill D"
+      ]
+    },
+    {
+      "name": "Group two",
+      "items": [
+        "Skill E",
+        "Skill F",
+        "Skill G"
+      ]
+    },
+    {
+      "name": "Group three",
+      "items": [
+        "Skill H",
+        "Skill I",
+        "Skill J",
+        "Skill K",
+        "Skill L"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Example project",
+      "category": "Category one",
+      "context": "Personal project",
+      "summary": "One sentence on what this project does and who it helps.",
+      "points": [
+        "The main thing you built.",
+        "A technical detail you are proud of."
+      ],
+      "tech": [
+        "Tool A",
+        "Tool B"
+      ],
+      "image": "",
+      "github": "",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "title": "Second example",
+      "category": "Category two",
+      "context": "Coursework",
+      "summary": "Open the dashboard to replace these examples with your own work.",
+      "points": [
+        "What you did."
+      ],
+      "tech": [
+        "Tool C"
+      ],
+      "image": "",
+      "github": "",
+      "demo": "",
+      "featured": false
+    }
+  ],
+  "research": [],
+  "experience": [
+    {
+      "title": "Your role",
+      "org": "Company or organisation",
+      "place": "City",
+      "date": "Start to end",
+      "points": [
+        "What you did and what came of it."
+      ],
+      "link": ""
+    }
+  ],
+  "education": [
+    {
+      "title": "Your degree",
+      "org": "Your university",
+      "place": "City",
+      "date": "Start to end",
+      "points": [],
+      "link": ""
+    }
+  ],
+  "volunteering": [],
+  "awards": [],
+  "certificates": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Professional"
+    }
+  ],
+  "custom": [],
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Projects",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "lab",
+      "title": "Try K-Means yourself",
+      "visible": false,
+      "nav": false
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "experience",
+      "title": "Work experience",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "awards",
+      "title": "Awards",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates",
+      "visible": true,
+      "nav": true
+    },
+    {
+      "id": "volunteering",
+      "title": "Leadership and volunteering",
+      "visible": true,
+      "nav": false
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "visible": true,
+      "nav": false
+    }
+  ],
+  "look": {
+    "palette": "forest",
+    "mode": "dark"
+  },
+  "seo": {
+    "title": "",
+    "description": "",
+    "googleVerification": ""
+  }
+}
