@@ -72,18 +72,46 @@ function body(c: Content, id: string): ReactNode {
 }
 
 /** About text beside the portrait with the skill dots. */
+
 function About({ c }: { c: Content }) {
   const p = c.profile;
   const mapped = c.skills.some((g) => g.items.length);
+
   if (!c.about.text && !mapped && !p.photo) return null;
-  if (!mapped && !p.photo) return <Prose text={c.about.text} />;
+
   return (
-    <div className="grid items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      {c.about.text && <Prose text={c.about.text} />}
-      <div className="mx-auto w-full max-w-[34rem]"><SkillMap skills={c.skills} photo={p.photo} name={p.name} /></div>
+    <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      {/* Left: Profile picture and information */}
+      <div className="flex flex-col items-center gap-8">
+        {p.photo ? (
+          <img
+            src={p.photo}
+            alt={`Portrait of ${p.name}`}
+            className="h-56 w-56 rounded-full border-4 border-[var(--g2)] object-cover object-center shadow-xl"
+          />
+        ) : (
+          <div className="flex h-56 w-56 items-center justify-center rounded-full border-4 border-[var(--g2)] bg-surface text-5xl font-bold">
+            {p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2)}
+          </div>
+        )}
+
+        {c.about.text && (
+          <div className="w-full">
+            <Prose text={c.about.text} />
+          </div>
+        )}
+      </div>
+
+      {/* Right: Interactive skill visualization */}
+      {mapped && (
+        <div className="mx-auto w-full max-w-[38rem]">
+          <SkillMap skills={c.skills} />
+        </div>
+      )}
     </div>
   );
 }
+
 
 function Prose({ text }: { text: string }) {
   return (
