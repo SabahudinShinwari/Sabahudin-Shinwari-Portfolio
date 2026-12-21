@@ -82,7 +82,7 @@ function About({ c }: { c: Content }) {
   return (
     <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       {/* Left: Profile picture and information */}
-      <div className="flex flex-col items-center gap-8">
+      <div className="flex flex-col items-center gap-4">
         {p.photo ? (
           <img
             src={p.photo}
