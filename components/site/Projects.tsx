@@ -1,97 +1,165 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { ProjectWithSlug } from "@/lib/schema";
 
-export const categoryColour = (categories: string[], c: string) => `var(--g${(Math.max(0, categories.indexOf(c)) % 6) + 1})`;
+export const categoryColour = (categories: string[], c: string) =>
+  `var(--g${(Math.max(0, categories.indexOf(c)) % 6) + 1})`;
 
 export function Projects({ projects }: { projects: ProjectWithSlug[] }) {
   const categories = [...new Set(projects.map((p) => p.category).filter(Boolean))];
   const [only, setOnly] = useState("");
   const shown = projects.filter((p) => !only || p.category === only);
-  const big = shown.filter((p) => p.featured);
-  const rest = shown.filter((p) => !p.featured);
 
   return (
-    <>
+    <div>
       {categories.length > 1 && (
-        <div className="mb-12 flex flex-wrap gap-2" role="group" aria-label="Filter projects by type">
+        <div
+          className="mb-10 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter projects by type"
+        >
           {["", ...categories].map((c) => (
             <button
               key={c || "all"}
+              type="button"
               aria-pressed={only === c}
               onClick={() => setOnly(c)}
-              className={`wiggle flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-4 font-medium transition-colors ${only === c ? "border-ink" : "border-line text-soft hover:border-soft hover:text-ink"}`}
+              className={`wiggle flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-4 font-medium transition-colors ${
+                only === c
+                  ? "border-ink bg-ink text-white"
+                  : "border-line text-soft hover:border-soft hover:text-ink"
+              }`}
             >
-              {c && <span className="dot" style={{ "--c": categoryColour(categories, c) } as React.CSSProperties} />}
+              {c && (
+                <span
+                  className="dot"
+                  style={{ "--c": categoryColour(categories, c) } as CSSProperties}
+                />
+              )}
               {c || "All"}
             </button>
           ))}
         </div>
       )}
 
-      <div className="flex flex-col gap-16 lg:gap-24">
-        {big.map((p) => (
-          <article key={p.slug} className={p.image ? "grid items-center gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]" : "max-w-[46rem]"}>
-            {p.image && (
-              <a href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="wiggle wiggle-big block overflow-hidden rounded-xl border border-line">
-                <img src={p.image} alt="" loading="lazy" className="aspect-[16/9.2] w-full object-cover object-top" />
+      {shown.length > 0 ? (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((p) => (
+            <article
+              key={p.slug}
+              className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-[var(--surface)] transition duration-300 hover:-translate-y-1 hover:border-soft hover:shadow-xl ${
+                p.featured ? "border-[var(--g2)]/70" : "border-line"
+              }`}
+            >
+              <a
+                href={`/projects/${p.slug}`}
+                className="relative block overflow-hidden border-b border-line bg-[var(--ground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[var(--g2)]"
+                aria-label={`View ${p.title} project details`}
+              >
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    alt={`${p.title} project screenshot`}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.035]"
+                  />
+                ) : (
+                  <div className="relative flex aspect-[16/10] w-full items-end overflow-hidden p-6">
+                    <div
+                      className="absolute -right-10 -top-16 h-56 w-56 rounded-full opacity-20 blur-3xl"
+                      style={{ background: p.category ? categoryColour(categories, p.category) : "var(--g2)" }}
+                    />
+                    <div className="relative">
+                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-soft">Project</span>
+                      <span className="narrow-type mt-2 block text-3xl font-semibold text-ink">{p.title}</span>
+                    </div>
+                  </div>
+                )}
+                {p.featured && (
+                  <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[var(--bg)]/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur">
+                    Featured project
+                  </span>
+                )}
               </a>
-            )}
-            <div>
-              <Category p={p} categories={categories} />
-              <h3 className="narrow-type mt-2 text-[2.1rem] lg:text-[2.6rem]">
-                <a href={`/projects/${p.slug}`} className="hover:underline hover:decoration-2 hover:underline-offset-4">{p.title}</a>
-              </h3>
-              <p className="mt-4 text-lg">{p.summary}</p>
-              <p className="mt-4 text-soft">{p.tech.join(", ")}</p>
-              <Links p={p} className="mt-6" />
-            </div>
-          </article>
-        ))}
-      </div>
 
-      {rest.length > 0 && (
-        <ul className={`divide-y divide-line border-y border-line ${big.length ? "mt-20" : ""}`}>
-          {rest.map((p) => (
-            <li key={p.slug} className="grid gap-x-12 gap-y-3 py-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-              <div>
-                <h3 className="text-xl font-semibold leading-snug">
-                  <a href={`/projects/${p.slug}`} className="hover:underline hover:underline-offset-4">{p.title}</a>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {p.category ? (
+                    <p className="flex items-center gap-2 text-sm text-soft">
+                      <span
+                        className="dot"
+                        style={{ "--c": categoryColour(categories, p.category) } as CSSProperties}
+                      />
+                      {p.category}
+                    </p>
+                  ) : <span />}
+                  {p.context && <span className="text-xs text-soft">{p.context}</span>}
+                </div>
+
+                <h3 className="narrow-type mt-3 text-2xl font-semibold leading-tight">
+                  <a
+                    href={`/projects/${p.slug}`}
+                    className="decoration-2 underline-offset-4 transition group-hover:underline hover:underline"
+                  >
+                    {p.title}
+                  </a>
                 </h3>
-                <Category p={p} categories={categories} className="mt-1" />
-              </div>
-              <div>
-                <p>{p.summary}</p>
-                <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1">
-                  <span className="text-soft">{p.tech.join(", ")}</span>
-                  <Links p={p} />
+
+                <p className="mt-3 flex-1 leading-relaxed text-soft">{p.summary}</p>
+
+                {p.tech.length > 0 && (
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+                    {p.tech.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md border border-line bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-soft"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-4">
+                  <a
+                    href={`/projects/${p.slug}`}
+                    className="font-semibold text-ink underline decoration-[var(--g2)] decoration-2 underline-offset-4 hover:text-soft"
+                  >
+                    View project
+                  </a>
+                  {p.demo && (
+                    <a
+                      className="link text-sm font-semibold"
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${p.title} live app`}
+                    >
+                      Live demo
+                    </a>
+                  )}
+                  {p.github && (
+                    <a
+                      className="link text-sm font-semibold"
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${p.title} source code on GitHub`}
+                    >
+                      GitHub
+                    </a>
+                  )}
                 </div>
               </div>
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
+      ) : (
+        <p className="rounded-xl border border-line p-8 text-center text-soft">
+          No projects found in this category.
+        </p>
       )}
-    </>
-  );
-}
-
-function Category({ p, categories, className = "" }: { p: ProjectWithSlug; categories: string[]; className?: string }) {
-  if (!p.category) return null;
-  return (
-    <p className={`flex items-center gap-2 text-soft ${className}`}>
-      <span className="dot" style={{ "--c": categoryColour(categories, p.category) } as React.CSSProperties} />
-      {p.category}
-    </p>
-  );
-}
-
-function Links({ p, className = "" }: { p: ProjectWithSlug; className?: string }) {
-  if (!p.demo && !p.github) return null;
-  return (
-    <span className={`flex flex-wrap gap-x-6 gap-y-2 font-semibold ${className}`}>
-      {p.demo && <a className="link" href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.title}`}>Open the app</a>}
-      {p.github && <a className="link" href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`Code for ${p.title} on GitHub`}>Code on GitHub</a>}
-    </span>
+    </div>
   );
 }
