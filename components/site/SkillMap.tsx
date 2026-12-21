@@ -162,14 +162,27 @@ export function SkillMap({ skills }: { skills: Content["skills"] }) {
         })}
       </svg>
 
-      <p
-        className="mx-auto mt-6 min-h-[3.4em] max-w-[34rem] text-center text-soft"
-        aria-live="polite"
-      >
-        {picked === null
-          ? "Each dot represents a skill. Select a group to explore."
-          : groups[picked].items.join(", ")}
-      </p>
+      <div
+  className="mx-auto mt-6 min-h-[3.4em] max-w-3xl"
+  aria-live="polite"
+>
+  {picked === null ? (
+    <p className="text-center text-soft">
+      Each dot represents a skill. Select a group to explore.
+    </p>
+  ) : (
+    <div className="flex flex-wrap justify-center gap-3">
+      {groups[picked].items.map((skill, index) => (
+        <span
+          key={`${skill}-${index}`}
+          className="rounded-full border border-line bg-[var(--surface)] px-4 py-2 text-sm font-medium text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--g2)]"
+        >
+          {skill}
+        </span>
+      ))}
+    </div>
+  )}
+</div>
     </div>
   );
 }
