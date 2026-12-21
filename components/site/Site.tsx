@@ -167,10 +167,47 @@ function Skills({ groups }: { groups: Content["skills"] }) {
 }
 
 function Languages({ items }: { items: Content["languages"] }) {
+  const levelColors: Record<string, string> = {
+    Native: "var(--g2)",
+    Professional: "var(--g4)",
+    Basic: "var(--g1)",
+  };
+
   return (
-    <ul className="flex flex-wrap gap-x-14 gap-y-6">
-      {items.map((l, i) => <li key={i}><span className="block text-xl font-semibold">{l.name}</span><span className="text-soft">{l.level}</span></li>)}
-    </ul>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((language, i) => (
+        <article
+          key={`${language.name}-${i}`}
+          className="group rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--g2)] hover:shadow-lg"
+        >
+          <div className="flex items-center gap-4">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
+              style={{
+                backgroundColor: `color-mix(in srgb, ${levelColors[language.level] ?? "var(--soft)"} 15%, transparent)`,
+                color: levelColors[language.level] ?? "var(--soft)",
+              }}
+            >
+              {language.name.slice(0, 2).toUpperCase()}
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="text-lg font-semibold">{language.name}</h3>
+              <p className="mt-1 text-sm text-soft">
+                {language.level}
+              </p>
+            </div>
+
+            <span
+              className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full"
+              style={{
+                backgroundColor: levelColors[language.level] ?? "var(--soft)",
+              }}
+            />
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
