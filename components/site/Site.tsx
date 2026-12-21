@@ -105,7 +105,11 @@ function About({ c }: { c: Content }) {
       {/* Right: Interactive skill visualization */}
       {mapped && (
         <div className="mx-auto w-full max-w-[38rem]">
-          <SkillMap skills={c.skills} />
+         <SkillMap
+  skills={c.skills}
+  photo={p.photo}
+  name={p.name}
+/>
         </div>
       )}
     </div>
