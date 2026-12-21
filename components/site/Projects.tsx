@@ -27,7 +27,7 @@ export function Projects({ projects }: { projects: ProjectWithSlug[] }) {
               onClick={() => setOnly(c)}
               className={`wiggle flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-4 font-medium transition-colors ${
   only === c
-    ? "!border-ink !bg-ink !text-white hover:!border-ink hover:!bg-ink hover:!text-white"
+   ? "!border-ink !bg-ink !text-ground hover:!border-ink hover:!bg-ink hover:!text-ground"
     : "border-line text-soft hover:border-soft hover:bg-[var(--surface)] hover:!text-ink"
 }`}
             >
