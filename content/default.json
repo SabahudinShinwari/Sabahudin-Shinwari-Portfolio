@@ -119,6 +119,34 @@
   ],
   "projects": [
     {
+      "title": "Portfolio Agent",
+      "category": "AI agents",
+      "context": "",
+      "summary": "An AI agent that builds a portfolio website from a chat or a CV, and checks every fact before it saves it.",
+      "points": [
+        "Built an agent loop in which the Gemini API fills in the portfolio through tools, and Python turns the data into the web page.",
+        "Wrote a fact check that blocks skills, dates, numbers and links that the person never gave.",
+        "After a CV upload, Python compares the CV with the page and asks the AI to add what it forgot.",
+        "Added a live preview, editing by hand, undo, certificate pictures and download as one HTML file.",
+        "Tested it with automatic tests that use a pretend AI, so they run without an API key."
+      ],
+      "tech": [
+        "Python",
+        "Flask",
+        "Gemini API",
+        "pypdf",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "pytest",
+        "Vercel"
+      ],
+      "image": "/images/portfolio-agent.webp",
+      "github": "https://github.com/SabahudinShinwari/portfolio-agent",
+      "demo": "https://portfolio-agent-5smf.vercel.app",
+      "featured": true
+    },
+    {
       "title": "QRShield AI",
       "category": "Data science",
       "context": "",
@@ -403,6 +431,13 @@
     }
   ],
   "certificates": [
+    {
+      "title": "100 Days of Code: The Complete Python Pro Bootcamp",
+      "org": "Udemy, taught by Dr. Angela Yu, 57 hours",
+      "date": "Dec 2026",
+      "image": "",
+      "link": ""
+    },
     {
       "title": "AI, Cybersecurity and Quantum Technologies",
       "org": "Society for Intelligent Systems, 5-day international programme",

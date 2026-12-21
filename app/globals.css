@@ -31,6 +31,8 @@
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  /* Parts that slide in from the side must not make the page wider on phones. */
+  main { overflow-x: clip; }
   h1, h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
   button { cursor: pointer; }
@@ -51,6 +53,7 @@
   .btn-line:hover { border-color: var(--ink); }
   .link { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 0.22em; transition: text-decoration-color 0.15s; }
   .link:hover { text-decoration-color: currentColor; }
+  .wiggle { display: inline-block; }
   .dot { flex: none; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c, var(--soft)); }
 }
 
@@ -70,11 +73,109 @@
 
 dialog::backdrop { background: rgb(6 12 22 / 0.8); }
 
+/* Light writing: the greeting and the name. A band of light moves slowly across them. */
+@keyframes shine { to { background-position: -200% 0; } }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .light-text, .hello { -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 100%; animation: shine 9s linear infinite; }
+  .light-text { background-image: linear-gradient(100deg, var(--g4), var(--g2) 25%, var(--ink) 50%, var(--g2) 75%, var(--g4)); }
+  .hello { background-image: linear-gradient(100deg, var(--ink) 35%, var(--g2) 50%, var(--ink) 65%); }
+  [data-mode="dark"] .light-text { filter: drop-shadow(0 0 22px color-mix(in oklab, var(--g4) 40%, transparent)); }
+}
+
+/* The first screen comes in once the loading screen has gone. */
+@keyframes come-in { from { opacity: 0; transform: translateY(26px); } }
+.hero-text > * { animation: come-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-text > :nth-child(2) { animation-delay: 1.45s; }
+.hero-text > :nth-child(3) { animation-delay: 1.57s; }
+.hero-text > :nth-child(4) { animation-delay: 1.69s; }
+.hero-text > :nth-child(5) { animation-delay: 1.81s; }
+.hero-text > :first-child { animation-delay: 1.33s; }
+.hero-text > .light-text { animation: come-in 0.8s 1.45s cubic-bezier(0.2, 0.7, 0.2, 1) both, shine 9s 2.2s linear infinite; }
+.hero-art { animation: come-in 1s 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Loading screen: four dots turn and stretch into bars, then the screen fades away. */
+.loader { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: var(--ground); animation: loader-out 0.45s 1.25s ease forwards; }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+.loader-shapes { display: grid; grid-template-columns: repeat(2, 2.5rem); grid-template-rows: repeat(2, 2.5rem); place-items: center; animation: loader-turn 1.3s cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes loader-turn { to { transform: rotate(270deg); } }
+.loader-shapes i { display: block; width: 1.1rem; height: 1.1rem; border-radius: 99px; animation: 0.6s ease-in-out infinite alternate; }
+.loader-shapes i:nth-child(1) { background: var(--g4); animation-name: loader-tall; }
+.loader-shapes i:nth-child(2) { background: var(--g2); animation-name: loader-wide; }
+.loader-shapes i:nth-child(3) { background: var(--g1); animation-name: loader-wide; }
+.loader-shapes i:nth-child(4) { background: var(--g5); animation-name: loader-tall; }
+@keyframes loader-tall { to { width: 0.8rem; height: 2.3rem; } }
+@keyframes loader-wide { to { width: 2.3rem; height: 0.8rem; } }
+
+/* The laptop and cup: they float, the screen types, keys light up, and light runs around the floor. */
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes run { to { stroke-dashoffset: -1000; } }
+.desk-track { stroke: var(--line); stroke-width: 3; }
+.desk-run { stroke-width: 4.5; stroke-dasharray: 150 850; animation: run 6s linear infinite; }
+.desk-run-a { stroke: var(--g2); }
+.desk-run-b { stroke: var(--g4); animation-delay: -3s; }
+.desk-run-c { stroke: var(--g1); stroke-dasharray: 230 770; animation-duration: 4s; animation-direction: reverse; }
+.desk-shadow { fill: var(--ink); opacity: 0.07; transform-box: fill-box; transform-origin: center; animation: shadow 6s ease-in-out infinite; }
+@keyframes shadow { 50% { transform: scale(0.88); opacity: 0.04; } }
+.desk-float { animation: float 6s ease-in-out infinite; }
+.desk-cup { animation: float 4.5s 0.8s ease-in-out infinite; }
+.desk-steam { fill: none; stroke: var(--soft); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: steam 4s ease-in-out infinite; }
+.desk-steam-2 { animation-delay: 2s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 0.55; } 100% { opacity: 0; transform: translateY(-16px); } }
+.desk-code { opacity: 0.15; animation: type 7s ease-out infinite; animation-delay: calc(var(--n) * 0.35s); }
+@keyframes type { 0%, 3% { opacity: 0.15; } 9%, 80% { opacity: 1; } 92%, 100% { opacity: 0.15; } }
+.desk-group { opacity: 0.3; animation: show-group 7s ease-in-out infinite; animation-delay: calc(3s + var(--n) * 0.45s); }
+@keyframes show-group { 12%, 72% { opacity: 1; } }
+.desk-screen-light { fill: var(--g2); opacity: 0; animation: screen-light 7s ease-in-out infinite; }
+@keyframes screen-light { 50% { opacity: 0.12; } }
+.desk-key { fill: #dbe6ff; }
+.desk-key-lit { animation: key 3s ease-in-out infinite; animation-delay: calc(var(--n) * 0.5s); }
+@keyframes key { 0%, 70%, 100% { fill: #dbe6ff; } 80% { fill: #59c9b5; } }
+
+/* Each part comes in with its own movement as you scroll. Only when JavaScript has switched it on. */
+html.reveal-on [data-reveal] { transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+html.reveal-on [data-reveal]:not(.shown) { opacity: 0; }
+html.reveal-on [data-reveal="rise"]:not(.shown) { transform: translateY(50px); }
+html.reveal-on [data-reveal="left"]:not(.shown) { transform: translateX(-70px); }
+html.reveal-on [data-reveal="right"]:not(.shown) { transform: translateX(70px); }
+html.reveal-on [data-reveal="zoom"]:not(.shown) { transform: scale(0.9); }
+html.reveal-on [data-reveal="tilt"] { transform-origin: 50% 0; }
+html.reveal-on [data-reveal="tilt"]:not(.shown) { transform: perspective(900px) rotateX(16deg) translateY(30px); }
+html.reveal-on [data-reveal="wipe"]:not(.shown) { opacity: 1; clip-path: inset(0 100% 0 0); }
+html.reveal-on [data-reveal="wipe"].shown { clip-path: inset(0 -1rem 0 0); }
+/* Items in a part follow one after another. */
+html.reveal-on [data-reveal] > ol > li, html.reveal-on [data-reveal] > ul > li, html.reveal-on [data-reveal] > div > article, html.reveal-on [data-reveal] > dl > div { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+html.reveal-on [data-reveal]:not(.shown) > ol > li, html.reveal-on [data-reveal]:not(.shown) > ul > li, html.reveal-on [data-reveal]:not(.shown) > div > article, html.reveal-on [data-reveal]:not(.shown) > dl > div { opacity: 0; transform: translateY(22px); }
+html.reveal-on [data-reveal] > ol > li:nth-child(2), html.reveal-on [data-reveal] > ul > li:nth-child(2), html.reveal-on [data-reveal] > div > article:nth-child(2), html.reveal-on [data-reveal] > dl > div:nth-child(2) { transition-delay: 0.1s; }
+html.reveal-on [data-reveal] > ol > li:nth-child(3), html.reveal-on [data-reveal] > ul > li:nth-child(3), html.reveal-on [data-reveal] > div > article:nth-child(3), html.reveal-on [data-reveal] > dl > div:nth-child(3) { transition-delay: 0.2s; }
+html.reveal-on [data-reveal] > ol > li:nth-child(4), html.reveal-on [data-reveal] > ul > li:nth-child(4), html.reveal-on [data-reveal] > div > article:nth-child(4), html.reveal-on [data-reveal] > dl > div:nth-child(4) { transition-delay: 0.3s; }
+html.reveal-on [data-reveal] > ol > li:nth-child(n + 5), html.reveal-on [data-reveal] > ul > li:nth-child(n + 5), html.reveal-on [data-reveal] > div > article:nth-child(n + 5), html.reveal-on [data-reveal] > dl > div:nth-child(n + 5) { transition-delay: 0.4s; }
+/* The skill dots settle when the About part comes in, not while it is still out of sight. */
+html.reveal-on [data-reveal]:not(.shown) :is(.map-point, .map-name) { animation: none; }
+
+/* A small shake when the mouse goes over something you can click. */
+@keyframes wiggle {
+  20% { transform: translateY(-3px) rotate(calc(var(--w, 1) * -2deg)); }
+  40% { transform: translateY(-3px) rotate(calc(var(--w, 1) * 1.7deg)); }
+  60% { transform: translateY(-3px) rotate(calc(var(--w, 1) * -1.1deg)); }
+  80% { transform: translateY(-3px) rotate(calc(var(--w, 1) * 0.5deg)); }
+  100% { transform: translateY(-3px); }
+}
+.wiggle-big { --w: 0.35; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover, .wiggle:hover { animation: wiggle 0.45s ease-in-out both; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .map-point, .map-name { font-size: 23px; }
-@media (max-width: 40rem) { .map-name { font-size: 28px; } }
-.map-name { animation: none; }
+  .map-point, .map-name, .hero-text > *, .hero-text > .light-text, .hero-art, .light-text, .hello,
+  .desk-float, .desk-cup, .desk-shadow, .desk-run, .desk-steam, .desk-code, .desk-group, .desk-screen-light, .desk-key-lit { animation: none; }
+  .desk-steam { opacity: 0.4; }
+  .desk-code, .desk-group { opacity: 1; }
+  .desk-run { stroke-dasharray: none; opacity: 0.35; }
+  .loader { display: none; }
   .lab-move, .lab-point, .btn, .link { transition: none; }
 }
-@media print { header, .no-print { display: none !important; } }
+@media print {
+  header, .no-print, .loader { display: none !important; }
+  html.reveal-on [data-reveal], html.reveal-on [data-reveal] * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}

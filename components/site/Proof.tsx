@@ -21,7 +21,7 @@ export function Proof({ items, grid }: { items: Item[]; grid?: boolean }) {
         <ul className="grid gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
           {pictures.map((i, n) => (
             <li key={n}>
-              <button onClick={() => show(i)} aria-label={`View certificate: ${i.title}`} className="block w-full overflow-hidden rounded-lg border border-line bg-white transition-colors hover:border-ink">
+              <button onClick={() => show(i)} aria-label={`View certificate: ${i.title}`} className="wiggle wiggle-big block w-full overflow-hidden rounded-lg border border-line bg-white transition-colors hover:border-ink">
                 <img src={i.image} alt="" loading="lazy" className="aspect-[1.4] w-full object-contain" />
               </button>
               <h3 className="mt-4 font-semibold leading-snug">{i.title}</h3>

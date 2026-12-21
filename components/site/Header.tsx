@@ -35,7 +35,7 @@ export function Header({ name, nav, resume, home = "" }: { name: string; nav: { 
       <div className="wrap flex min-h-[4.25rem] items-center justify-between gap-6">
         <a href={`${home}#top`} className="text-lg font-semibold">{name}</a>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-          {links.map((l) => <a key={l.id} href={`${home}#${l.id}`} className="text-soft transition-colors hover:text-ink">{l.title}</a>)}
+          {links.map((l) => <a key={l.id} href={`${home}#${l.id}`} className="wiggle text-soft transition-colors hover:text-ink">{l.title}</a>)}
         </nav>
         <div className="flex items-center gap-2">
           {resume && <a href={resume} target="_blank" rel="noopener" className="btn btn-line hidden sm:inline-flex">Resume</a>}

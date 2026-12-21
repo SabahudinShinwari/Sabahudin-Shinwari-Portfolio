@@ -21,7 +21,7 @@ export function Projects({ projects }: { projects: ProjectWithSlug[] }) {
               key={c || "all"}
               aria-pressed={only === c}
               onClick={() => setOnly(c)}
-              className={`flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-4 font-medium transition-colors ${only === c ? "border-ink" : "border-line text-soft hover:border-soft hover:text-ink"}`}
+              className={`wiggle flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-4 font-medium transition-colors ${only === c ? "border-ink" : "border-line text-soft hover:border-soft hover:text-ink"}`}
             >
               {c && <span className="dot" style={{ "--c": categoryColour(categories, c) } as React.CSSProperties} />}
               {c || "All"}
@@ -34,7 +34,7 @@ export function Projects({ projects }: { projects: ProjectWithSlug[] }) {
         {big.map((p) => (
           <article key={p.slug} className={p.image ? "grid items-center gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]" : "max-w-[46rem]"}>
             {p.image && (
-              <a href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-xl border border-line">
+              <a href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="wiggle wiggle-big block overflow-hidden rounded-xl border border-line">
                 <img src={p.image} alt="" loading="lazy" className="aspect-[16/9.2] w-full object-cover object-top" />
               </a>
             )}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { withSlugs, type Content } from "@/lib/schema";
+import { Desk } from "./Desk";
 import { Header } from "./Header";
 import { Lab } from "./Lab";
 import { Projects } from "./Projects";
@@ -10,7 +11,6 @@ import { SkillMap } from "./SkillMap";
 export function Site({ content: c }: { content: Content }) {
   const sections = c.sections.map((s) => ({ ...s, body: body(c, s.id) })).filter((s) => s.body);
   const p = c.profile;
-  const mapped = c.skills.some((g) => g.items.length);
 
   return (
     <div id="top">
@@ -18,8 +18,9 @@ export function Site({ content: c }: { content: Content }) {
       <Header name={p.name} nav={sections.filter((s) => s.nav)} resume={p.resume} />
       <main id="main">
         <section className="wrap grid items-center gap-x-10 gap-y-12 pb-20 pt-12 lg:min-h-[calc(100svh-4.25rem)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:py-10">
-          <div>
-            <h1 className="narrow-type text-[clamp(3.4rem,1.6rem+7.4vw,7.2rem)]">{p.name}</h1>
+          <div className="hero-text">
+            <p className="hello narrow-type text-[clamp(1.9rem,1.2rem+2.6vw,3.1rem)]">Hi there, I am</p>
+            <h1 className="light-text narrow-type mt-1 text-[clamp(3.4rem,1.6rem+7.4vw,7.2rem)]">{p.name}</h1>
             {p.headline && <p className="mt-6 max-w-[26ch] text-2xl font-medium leading-snug lg:text-[1.75rem]">{p.headline}</p>}
             {p.intro && <p className="mt-5 max-w-[54ch] text-lg text-soft">{p.intro}</p>}
             <div className="mt-9 flex flex-wrap gap-3">
@@ -29,14 +30,14 @@ export function Site({ content: c }: { content: Content }) {
               {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-line">LinkedIn</a>}
             </div>
           </div>
-          {(mapped || p.photo) && <div className="mx-auto w-full max-w-[38rem]"><SkillMap skills={c.skills} photo={p.photo} name={p.name} /></div>}
+          <div className="hero-art mx-auto w-full max-w-[36rem] lg:max-w-none"><Desk /></div>
         </section>
 
-        {sections.map((s) => (
+        {sections.map((s, i) => (
           <section key={s.id} id={s.id} className={`py-16 lg:py-24 ${s.id === "lab" || s.id === "research" ? "border-y border-line" : ""}`}>
             <div className="wrap">
-              <h2 className="section-title mb-8 lg:mb-12">{s.title}</h2>
-              {s.body}
+              <h2 className="section-title mb-8 lg:mb-12" data-reveal="wipe">{s.title}</h2>
+              <div data-reveal={MOVES[i % MOVES.length]}>{s.body}</div>
             </div>
           </section>
         ))}
@@ -47,12 +48,15 @@ export function Site({ content: c }: { content: Content }) {
   );
 }
 
+/** Each part of the page comes in with its own movement. */
+const MOVES = ["rise", "left", "zoom", "right", "tilt"];
+
 function body(c: Content, id: string): ReactNode {
   switch (id) {
     case "projects": return c.projects.length ? <Projects projects={withSlugs(c.projects)} /> : null;
     case "lab": return <Lab intro={c.lab.intro} note={c.lab.note} />;
     case "research": return c.research.length ? <Research items={c.research} me={c.profile.name} /> : null;
-    case "about": return c.about.text ? <Prose text={c.about.text} /> : null;
+    case "about": return <About c={c} />;
     case "experience": return c.experience.length ? <Timeline items={c.experience} /> : null;
     case "education": return c.education.length ? <Timeline items={c.education} /> : null;
     case "volunteering": return c.volunteering.length ? <Timeline items={c.volunteering} /> : null;
@@ -65,6 +69,20 @@ function body(c: Content, id: string): ReactNode {
       return extra && (extra.intro || extra.items.length) ? <Extra section={extra} /> : null;
     }
   }
+}
+
+/** About text beside the portrait with the skill dots. */
+function About({ c }: { c: Content }) {
+  const p = c.profile;
+  const mapped = c.skills.some((g) => g.items.length);
+  if (!c.about.text && !mapped && !p.photo) return null;
+  if (!mapped && !p.photo) return <Prose text={c.about.text} />;
+  return (
+    <div className="grid items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {c.about.text && <Prose text={c.about.text} />}
+      <div className="mx-auto w-full max-w-[34rem]"><SkillMap skills={c.skills} photo={p.photo} name={p.name} /></div>
+    </div>
+  );
 }
 
 function Prose({ text }: { text: string }) {
@@ -97,7 +115,7 @@ function Research({ items, me }: { items: Content["research"]; me: string }) {
               {r.link && <p className="mt-5 font-semibold"><a className="link" href={r.link} target="_blank" rel="noopener noreferrer">Read the paper</a></p>}
             </div>
             {r.image && (
-              <a href={r.image} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg border border-line bg-white transition-colors hover:border-ink">
+              <a href={r.image} target="_blank" rel="noopener" className="wiggle wiggle-big block overflow-hidden rounded-lg border border-line bg-white transition-colors hover:border-ink">
                 <img src={r.image} alt={`Certificate for ${r.title}`} loading="lazy" className="w-full" />
               </a>
             )}
@@ -179,16 +197,16 @@ function Contact({ c }: { c: Content }) {
   const p = c.profile;
   return (
     <section id="contact" className="border-t border-line bg-surface">
-      <div className="wrap py-20 lg:py-28">
+      <div className="wrap py-20 lg:py-28" data-reveal="rise">
         <h2 className="section-title max-w-[22ch]">{c.contact.heading || "Contact"}</h2>
         {c.contact.text && <p className="mt-5 max-w-[56ch] text-lg text-soft">{c.contact.text}</p>}
         {p.email && <p className="mt-9 break-words text-[clamp(1.2rem,0.6rem+2.6vw,1.9rem)] font-semibold"><a className="link" href={`mailto:${p.email}`}>{p.email}</a></p>}
         <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-          {p.phone && <li><a className="link" href={`tel:${p.phone.replace(/[^+\d]/g, "")}`}>{p.phone}</a></li>}
-          {p.linkedin && <li><a className="link" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
-          {p.github && <li><a className="link" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>}
-          {p.resume && <li><a className="link" href={p.resume} target="_blank" rel="noopener">Resume (PDF)</a></li>}
-          {p.cv && <li><a className="link" href={p.cv} target="_blank" rel="noopener">Full CV (PDF)</a></li>}
+          {p.phone && <li><a className="link wiggle" href={`tel:${p.phone.replace(/[^+\d]/g, "")}`}>{p.phone}</a></li>}
+          {p.linkedin && <li><a className="link wiggle" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+          {p.github && <li><a className="link wiggle" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>}
+          {p.resume && <li><a className="link wiggle" href={p.resume} target="_blank" rel="noopener">Resume (PDF)</a></li>}
+          {p.cv && <li><a className="link wiggle" href={p.cv} target="_blank" rel="noopener">Full CV (PDF)</a></li>}
         </ul>
         <p className="mt-16 text-soft">{p.name}{p.location && `, ${p.location}`}</p>
       </div>

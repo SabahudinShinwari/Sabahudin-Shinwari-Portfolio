@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Loader } from "@/components/site/Loader";
+import { Reveal } from "@/components/site/Reveal";
 import { Site } from "@/components/site/Site";
 import { getContent, siteUrl } from "@/lib/content";
 
@@ -26,7 +28,9 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <Loader />
       <Site content={c} />
+      <Reveal />
     </>
   );
 }

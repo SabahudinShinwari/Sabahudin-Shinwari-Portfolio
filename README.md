@@ -11,6 +11,7 @@ My personal portfolio, with a dashboard for updating it without code and a K-Mea
 - **Live K-Means demo:** choose the number of groups, watch the centres move, and compare results with an elbow chart and silhouette score. The algorithm is written in TypeScript without a machine learning library.
 - **No-code dashboard:** add, edit, hide and reorder content, upload images and PDFs, preview changes, and restore any of the last 15 versions.
 - **Project pages:** every project has its own page.
+- **Motion:** a short loading screen, an animated laptop drawing, light text, parts that come in as you scroll, and a small shake on hover. It all stops for visitors who ask their device for less motion.
 - **Search ready:** sitemap, page descriptions and structured profile data.
 - **Accessible design:** dark and light modes, mobile layout, keyboard support and reduced motion.
 
