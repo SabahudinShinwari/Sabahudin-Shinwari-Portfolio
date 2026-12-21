@@ -177,21 +177,50 @@ function Timeline({ items }: { items: Content["experience"] }) {
   );
 }
 
+
 function Skills({ groups }: { groups: Content["skills"] }) {
   return (
-    <dl className="grid gap-x-14 gap-y-9 sm:grid-cols-2">
-      {groups.filter((g) => g.items.length).map((g, i) => (
-        <div key={i}>
-          <dt className="flex items-center gap-2.5 text-xl font-semibold">
-            <span className="dot" style={{ "--c": i < 6 ? `var(--g${i + 1})` : "var(--soft)" } as React.CSSProperties} />
-            {g.name}
-          </dt>
-          <dd className="mt-2 max-w-[48ch] text-soft">{g.items.join(", ")}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="grid gap-5 sm:grid-cols-2">
+      {groups.filter((g) => g.items.length).map((g, i) => {
+        const color = i < 6 ? `var(--g${i + 1})` : "var(--soft)";
+
+        return (
+          <article
+            key={i}
+            className="group rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            style={{
+              borderTopColor: color,
+              borderTopWidth: "3px",
+            }}
+          >
+            <h3 className="flex items-center gap-2.5 text-lg font-semibold">
+              <span
+                className="dot"
+                style={{ "--c": color } as React.CSSProperties}
+              />
+              {g.name}
+            </h3>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {g.items.map((skill, index) => (
+                <span
+                  key={`${skill}-${index}`}
+                  className="rounded-full border border-line bg-[var(--bg)] px-3 py-1.5 text-sm font-medium text-soft transition-all duration-200 hover:-translate-y-0.5 hover:text-ink"
+                  style={{
+                    borderColor: `color-mix(in srgb, ${color} 35%, var(--line))`,
+                  }}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+    </div>
   );
 }
+
 
 function Languages({ items }: { items: Content["languages"] }) {
   const levelColors: Record<string, string> = {
