@@ -112,7 +112,6 @@ function About({ c }: { c: Content }) {
   );
 }
 
-
 function Prose({ text }: { text: string }) {
   return (
     <div className="flex max-w-[62ch] flex-col gap-5 text-xl leading-relaxed">
