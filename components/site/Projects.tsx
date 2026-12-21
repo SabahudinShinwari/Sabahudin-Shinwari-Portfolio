@@ -26,10 +26,10 @@ export function Projects({ projects }: { projects: ProjectWithSlug[] }) {
               aria-pressed={only === c}
               onClick={() => setOnly(c)}
               className={`wiggle flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-4 font-medium transition-colors ${
-                only === c
-                  ? "border-ink bg-ink text-white"
-                  : "border-line text-soft hover:border-soft hover:text-ink"
-              }`}
+  only === c
+    ? "!border-ink !bg-ink !text-white hover:!border-ink hover:!bg-ink hover:!text-white"
+    : "border-line text-soft hover:border-soft hover:bg-[var(--surface)] hover:!text-ink"
+}`}
             >
               {c && (
                 <span
