@@ -57,9 +57,19 @@ function body(c: Content, id: string): ReactNode {
     case "lab": return <Lab intro={c.lab.intro} note={c.lab.note} />;
     case "research": return c.research.length ? <Research items={c.research} me={c.profile.name} /> : null;
     case "about": return <About c={c} />;
-    case "experience": return c.experience.length ? <Timeline items={c.experience} /> : null;
-    case "education": return c.education.length ? <Timeline items={c.education} /> : null;
-    case "volunteering": return c.volunteering.length ? <Timeline items={c.volunteering} /> : null;
+    case "experience":
+  return c.experience.length || c.volunteering.length ? (
+    <Timeline
+      items={[...c.experience, ...c.volunteering]}
+      volunteerStart={c.experience.length}
+    />
+  ) : null;
+
+case "education":
+  return c.education.length ? <Timeline items={c.education} /> : null;
+
+case "volunteering":
+  return null;
     case "skills": return c.skills.length ? <Skills groups={c.skills} /> : null;
     case "awards": return c.awards.length ? <Proof items={c.awards} /> : null;
     case "certificates": return c.certificates.length ? <Proof items={c.certificates} grid /> : null;
@@ -158,7 +168,13 @@ function Fact({ name, value }: { name: string; value: ReactNode }) {
   return <><dt className="text-soft">{name}</dt><dd className="-mt-2 sm:mt-0">{value}</dd></>;
 }
 
-function Timeline({ items }: { items: Content["experience"] }) {
+function Timeline({
+  items,
+  volunteerStart = Infinity,
+}: {
+  items: Content["experience"];
+  volunteerStart?: number;
+}) {
   return (
     <ol className="flex flex-col gap-12">
       {items.map((e, i) => (
@@ -166,7 +182,11 @@ function Timeline({ items }: { items: Content["experience"] }) {
           <p className="text-soft lg:pt-0.5">{e.date}</p>
           <div className="max-w-[46rem]">
             <h3 className="text-[1.35rem] font-semibold leading-snug">{e.title}</h3>
-            <p className="mt-1 text-soft">{[e.org, e.place].filter(Boolean).join(", ")}</p>
+            <p className="mt-1 text-soft">
+  {[e.org, i >= volunteerStart ? "Volunteer" : e.place]
+    .filter(Boolean)
+    .join(" · ")}
+</p>
             {e.points.length === 1 && <p className="mt-3">{e.points[0]}</p>}
             {e.points.length > 1 && <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-soft">{e.points.map((t, n) => <li key={n}>{t}</li>)}</ul>}
             {e.link && <p className="mt-3 font-semibold"><a className="link" href={e.link} target="_blank" rel="noopener noreferrer">Open link</a></p>}
