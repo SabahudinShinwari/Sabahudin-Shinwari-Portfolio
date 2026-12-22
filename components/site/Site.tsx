@@ -705,22 +705,209 @@ function Extra({ section }: { section: Content["custom"][number] }) {
   );
 }
 
+
 function Contact({ c }: { c: Content }) {
   const p = c.profile;
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const subject = String(data.get("subject") || "");
+    const message = String(data.get("message") || "");
+
+    const body = `
+Name: ${name}
+Email: ${email}
+
+${message}
+    `;
+
+    window.location.href =
+      `mailto:${p.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   return (
-    <section id="contact" className="border-t border-line bg-surface">
+    <section
+      id="contact"
+      className="border-t border-line bg-surface"
+    >
       <div className="wrap py-20 lg:py-28" data-reveal="rise">
-        <h2 className="section-title max-w-[22ch]">{c.contact.heading || "Contact"}</h2>
-        {c.contact.text && <p className="mt-5 max-w-[56ch] text-lg text-soft">{c.contact.text}</p>}
-        {p.email && <p className="mt-9 break-words text-[clamp(1.2rem,0.6rem+2.6vw,1.9rem)] font-semibold"><a className="link" href={`mailto:${p.email}`}>{p.email}</a></p>}
-        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-          {p.phone && <li><a className="link wiggle" href={`tel:${p.phone.replace(/[^+\d]/g, "")}`}>{p.phone}</a></li>}
-          {p.linkedin && <li><a className="link wiggle" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
-          {p.github && <li><a className="link wiggle" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>}
-          {p.resume && <li><a className="link wiggle" href={p.resume} target="_blank" rel="noopener">Resume (PDF)</a></li>}
-          {p.cv && <li><a className="link wiggle" href={p.cv} target="_blank" rel="noopener">Full CV (PDF)</a></li>}
-        </ul>
-        <p className="mt-16 text-soft">{p.name}{p.location && `, ${p.location}`}</p>
+
+        <div className="mb-12 text-center">
+          <h2 className="section-title">
+            {c.contact.heading || "Contact Me"}
+          </h2>
+          <p className="mt-3 font-semibold text-[var(--g2)]">
+            Let's Connect!
+          </p>
+        </div>
+
+        <div className="grid overflow-hidden rounded-3xl border border-line bg-bg lg:grid-cols-2">
+
+          {/* LEFT: CONTACT INFORMATION */}
+          <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+
+            <h3 className="text-2xl font-bold">
+              Looking for an internship
+              <span className="block mt-1 text-[var(--g2)]">
+                in Data Science, AI or Software Development.
+              </span>
+            </h3>
+
+            <p className="mt-5 max-w-[45ch] leading-relaxed text-soft">
+              If you have an opportunity, a research idea
+              or a project in mind, I'd love to hear from you.
+              Email is the quickest way to reach me.
+            </p>
+
+            {p.email && (
+              <a
+                href={`mailto:${p.email}`}
+                className="mt-8 break-all text-xl font-bold link sm:text-2xl"
+              >
+                {p.email}
+              </a>
+            )}
+
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-base font-medium">
+
+              {p.phone && (
+                <a
+                  className="link"
+                  href={`tel:${p.phone.replace(/[^+\d]/g, "")}`}
+                >
+                  Phone
+                </a>
+              )}
+
+              {p.linkedin && (
+                <a
+                  className="link"
+                  href={p.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+              )}
+
+              {p.github && (
+                <a
+                  className="link"
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              )}
+
+              {p.resume && (
+                <a
+                  className="link"
+                  href={p.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Resume (PDF)
+                </a>
+              )}
+
+              {p.cv && (
+                <a
+                  className="link"
+                  href={p.cv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Full CV (PDF)
+                </a>
+              )}
+
+            </div>
+
+            <p className="mt-12 text-sm text-soft">
+              {p.name}
+              {p.location && ` · ${p.location}`}
+            </p>
+
+          </div>
+
+          {/* RIGHT: CONTACT FORM */}
+          <div className="p-5 sm:p-8 lg:p-10">
+
+            <form
+              onSubmit={handleSubmit}
+              className="flex h-full flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-7"
+            >
+
+              <div>
+                <h3 className="text-xl font-bold">
+                  Send Me a Message
+                </h3>
+                <p className="mt-2 text-sm text-soft">
+                  Have a question or opportunity? Let's talk.
+                </p>
+              </div>
+
+              <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+                className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+              />
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+                className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+              />
+
+              <input
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                required
+                className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+              />
+
+              <textarea
+                name="message"
+                placeholder="Your Message"
+                rows={6}
+                required
+                className="w-full flex-1 resize-y rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+              />
+
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-[var(--g2)] px-6 py-4 font-bold text-[#102033] transition hover:opacity-90 hover:-translate-y-0.5"
+              >
+                Send Message →
+              </button>
+
+              <p className="text-xs text-soft">
+                Submitting opens your default email application
+                with your message prepared for sending.
+              </p>
+
+            </form>
+
+          </div>
+        </div>
+
+        <p className="mt-10 text-center text-sm text-soft">
+          © {new Date().getFullYear()} {p.name}. All rights reserved.
+        </p>
+
       </div>
     </section>
   );
