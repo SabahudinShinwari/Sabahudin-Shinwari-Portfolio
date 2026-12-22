@@ -49,7 +49,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ground/90 backdrop-blur-xl shadow-lg shadow-black/[0.04]">
 
-      <div className="wrap flex min-h-[4.75rem] items-center justify-between gap-5">
+      <div className="wrap flex min-h-[5.5rem] items-center justify-between gap-5">
 
         {/* BRAND */}
         <a
