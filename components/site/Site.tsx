@@ -730,14 +730,17 @@ function Contact({ c }: { c: Content }) {
         <div className="grid overflow-hidden rounded-3xl border border-line bg-bg lg:grid-cols-2">
 
           {/* LEFT: CONTACT INFORMATION */}
-          <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+          <div className="flex flex-col justify-start p-7 sm:p-10 lg:p-12 lg:pt-12">
 
             <h3 className="text-2xl font-bold">
-              Looking for an internship
-              <span className="block mt-1 text-[var(--g2)]">
-                in Data Science, AI or Software Development.
-              </span>
-            </h3>
+  Get in Touch
+</h3>
+
+<p className="mt-4 max-w-[45ch] leading-relaxed text-soft">
+  I'm open to internship opportunities, research collaborations
+  and software development projects. Feel free to reach out
+  if you'd like to connect or work together.
+</p>
 
             <p className="mt-5 max-w-[45ch] leading-relaxed text-soft">
               If you have an opportunity, a research idea
