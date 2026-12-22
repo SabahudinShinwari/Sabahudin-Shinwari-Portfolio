@@ -753,7 +753,7 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="LinkedIn"
         title="LinkedIn"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <FaLinkedin className="h-7 w-7" />
+        <FaLinkedin className="h-9 w-9" />
       </a>
     )}
 
@@ -762,7 +762,7 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="GitHub"
         title="GitHub"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <FaGithub className="h-7 w-7" />
+       <FaGithub className="h-9 w-9" />
       </a>
     )}
 
@@ -771,7 +771,10 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="Resume"
         title="Resume (PDF)"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <FaFilePdf className="h-7 w-7" />
+        <span className="flex items-center gap-2">
+  <FaFilePdf className="h-9 w-9 text-red-500" />
+  <span className="text-sm font-semibold">Resume</span>
+</span>
       </a>
     )}
 
@@ -780,7 +783,10 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="Full CV"
         title="Full CV (PDF)"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <FaFileAlt className="h-7 w-7" />
+        <span className="flex items-center gap-2">
+  <FaFileAlt className="h-9 w-9 text-blue-500" />
+  <span className="text-sm font-semibold">CV</span>
+</span>
       </a>
     )}
 
