@@ -212,10 +212,10 @@ function ExperienceJourney({
   ];
 
   return (
-    <div className="w-full rounded-2xl border border-line bg-surface p-4 sm:p-5">
+<div className="-mt-4 w-full rounded-2xl border border-line bg-surface p-4 sm:p-5">
 
       {/* Professional Journey Orbit */}
-      <div className="mx-auto mb-4 w-full max-w-[300px]">
+<div className="mx-auto mb-3 w-full max-w-[340px]">
         <svg
           viewBox="0 0 360 300"
           className="w-full"
