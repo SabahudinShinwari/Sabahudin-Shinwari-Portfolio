@@ -66,7 +66,7 @@ export function Header({
         {/* DESKTOP NAVIGATION */}
         <nav
           aria-label="Main"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-2 lg:flex"
         >
           {links.map((l) => (
             <a
