@@ -57,13 +57,15 @@ function body(c: Content, id: string): ReactNode {
     case "lab": return <Lab intro={c.lab.intro} note={c.lab.note} />;
     case "research": return c.research.length ? <Research items={c.research} me={c.profile.name} /> : null;
     case "about": return <About c={c} />;
-    case "experience":
+  
+case "experience":
   return c.experience.length || c.volunteering.length ? (
-    <Timeline
+    <ExperienceJourney
       items={[...c.experience, ...c.volunteering]}
       volunteerStart={c.experience.length}
     />
   ) : null;
+
 
 case "education":
   return c.education.length ? <Timeline items={c.education} /> : null;
@@ -167,6 +169,225 @@ function Fact({ name, value }: { name: string; value: ReactNode }) {
   if (!value) return null;
   return <><dt className="text-soft">{name}</dt><dd className="-mt-2 sm:mt-0">{value}</dd></>;
 }
+
+
+function ExperienceJourney({
+  items,
+  volunteerStart,
+}: {
+  items: Content["experience"];
+  volunteerStart: number;
+}) {
+  const colors = [
+    "var(--g1)",
+    "var(--g2)",
+    "var(--g3)",
+    "var(--g4)",
+    "var(--g5)",
+  ];
+
+  const extraDetails = [
+    "Connected applications to MySQL databases and implemented email-based password recovery.",
+    "Helped maintain organised communication and support student and community activities.",
+    "Supported participants in engaging with STEM activities and educational experiences.",
+    "Contributed to day-to-day administration by keeping information organised and assisting community programmes.",
+    "Prepared learning materials and supported students in understanding their lessons.",
+  ];
+
+  const positions = [
+    [180, 24],
+    [310, 112],
+    [260, 260],
+    [100, 260],
+    [50, 112],
+  ];
+
+  return (
+    <div className="flex flex-col items-center gap-8">
+
+      {/* Professional Journey Orbit */}
+      <div className="w-full max-w-[340px] mx-auto">
+        <svg
+          viewBox="0 0 360 300"
+          className="w-full"
+          role="group"
+          aria-label="Professional journey navigation"
+        >
+          <ellipse
+            cx="180"
+            cy="145"
+            rx="145"
+            ry="120"
+            fill="none"
+            stroke="var(--line)"
+            strokeWidth="1.5"
+            strokeDasharray="5 6"
+          />
+
+          <ellipse
+            cx="180"
+            cy="145"
+            rx="90"
+            ry="75"
+            fill="none"
+            stroke="var(--line)"
+            strokeWidth="1.5"
+          />
+
+          {positions.slice(0, items.length).map(([x, y], i) => (
+            <line
+              key={`line-${i}`}
+              x1="180"
+              y1="145"
+              x2={x}
+              y2={y}
+              stroke={colors[i % colors.length]}
+              strokeWidth="1.5"
+              opacity="0.45"
+              strokeDasharray="4 5"
+            />
+          ))}
+
+          <circle
+            cx="180"
+            cy="145"
+            r="53"
+            fill="var(--surface)"
+            stroke="var(--g2)"
+            strokeWidth="2"
+          />
+
+          <text
+            x="180"
+            y="139"
+            textAnchor="middle"
+            className="fill-ink"
+            fontSize="12"
+            fontWeight="700"
+          >
+            MY PROFESSIONAL
+          </text>
+
+          <text
+            x="180"
+            y="157"
+            textAnchor="middle"
+            className="fill-ink"
+            fontSize="13"
+            fontWeight="700"
+          >
+            JOURNEY
+          </text>
+
+          {positions.slice(0, items.length).map(([x, y], i) => (
+            <a key={`node-${i}`} href={`#experience-card-${i}`}>
+              <circle
+                cx={x}
+                cy={y}
+                r="19"
+                fill={colors[i % colors.length]}
+              />
+              <text
+                x={x}
+                y={y + 4}
+                textAnchor="middle"
+                fill="#142238"
+                fontSize="12"
+                fontWeight="700"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </text>
+            </a>
+          ))}
+        </svg>
+      </div>
+
+      {/* Experience Cards */}
+      <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+        {items.map((e, i) => {
+          const color = colors[i % colors.length];
+          const isVolunteer = i >= volunteerStart;
+
+          return (
+            <article
+              id={`experience-card-${i}`}
+              key={i}
+              className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              style={{
+                borderTopWidth: "3px",
+                borderTopColor: color,
+              }}
+            >
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span
+                  className="text-sm font-bold"
+                  style={{ color }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <span
+                  className="rounded-full border px-3 py-1 text-xs font-semibold"
+                  style={{
+                    color,
+                    borderColor: color,
+                  }}
+                >
+                  {isVolunteer ? "Volunteer" : "Internship"}
+                </span>
+              </div>
+
+              <h3 className="text-xl font-semibold leading-snug">
+                {e.title}
+              </h3>
+
+              <p className="mt-2 text-sm text-soft">
+                {[e.org, isVolunteer ? "" : e.place]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+
+              <p
+                className="mt-2 text-xs font-semibold"
+                style={{ color }}
+              >
+                {e.date}
+              </p>
+
+              <div className="my-4 border-t border-line" />
+
+              {e.points.length > 0 && (
+                <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-soft marker:text-soft">
+                  {e.points.map((point, n) => (
+                    <li key={n}>{point}</li>
+                  ))}
+                </ul>
+              )}
+
+              <p className="mt-3 text-sm leading-relaxed text-soft">
+                {extraDetails[i] || ""}
+              </p>
+
+              {e.link && (
+                <p className="mt-4 font-semibold">
+                  <a
+                    className="link"
+                    href={e.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open link
+                  </a>
+                </p>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 
 function Timeline({
   items,
