@@ -742,11 +742,6 @@ function Contact({ c }: { c: Content }) {
   if you'd like to connect or work together.
 </p>
 
-            <p className="mt-5 max-w-[45ch] leading-relaxed text-soft">
-              If you have an opportunity, a research idea
-              or a project in mind, I'd love to hear from you.
-              Email is the quickest way to reach me.
-            </p>
 
             {p.email && (
               <a
