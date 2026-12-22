@@ -72,7 +72,7 @@ export function Header({
             <a
               key={l.id}
               href={`${home}#${l.id}`}
-              className="wiggle rounded-full px-4 py-2 text-sm font-medium text-soft transition-all duration-300 hover:bg-surface hover:text-ink hover:shadow-sm"
+              className="wiggle rounded-full px-5 py-3 text-xl font-semibold text-soft transition-all duration-300 hover:bg-surface hover:text-teal-400 hover:shadow-sm"
             >
               {l.title}
             </a>
