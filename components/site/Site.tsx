@@ -706,62 +706,87 @@ function Extra({ section }: { section: Content["custom"][number] }) {
   );
 }
 
-<section
-  id="contact"
-  className="border-t border-line bg-surface"
->
-  <div className="wrap py-8 lg:py-10">
 
-    <div className="mb-8 text-center">
-      <h2 className="section-title">Contact Me</h2>
-      <p className="mt-2 font-semibold text-[var(--g2)]">
-        Let's Connect!
-      </p>
-    </div>
+function Contact({ c }: { c: Content }) {
+  const p = c.profile;
 
-    <div className="grid items-center gap-8 rounded-3xl border border-line bg-bg p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
+  return (
+    <section
+      id="contact"
+      className="border-t border-line bg-surface"
+    >
+      <div className="wrap py-8 lg:py-10">
 
-      <div className="flex flex-col justify-center gap-5">
-  <h3 className="text-2xl font-bold">Get in Touch</h3>
+        <div className="mb-8 text-center">
+          <h2 className="section-title">Contact Me</h2>
+          <p className="mt-2 font-semibold text-[var(--g2)]">
+            Let's Connect!
+          </p>
+        </div>
 
-  <div className="flex items-center gap-5">
-    {p.linkedin && (
-      <a href={p.linkedin} target="_blank" rel="noopener noreferrer"
-        aria-label="LinkedIn" className="hover:text-[var(--g2)]">
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-          <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.56V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z"/>
-        </svg>
-      </a>
-    )}
+        <div className="grid items-center gap-8 rounded-3xl border border-line bg-bg p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
 
-    {p.github && (
-      <a href={p.github} target="_blank" rel="noopener noreferrer"
-        aria-label="GitHub" className="hover:text-[var(--g2)]">
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.04 3.53 1.45.1-.73.39-1.22.7-1.5-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
-        </svg>
-      </a>
-    )}
-  </div>
+          {/* LEFT: CONTACT INFORMATION */}
+          <div className="flex flex-col justify-center gap-5">
 
-  {p.phone && <p>☎ {p.phone}</p>}
+            <h3 className="text-2xl font-bold">Get in Touch</h3>
 
-  {p.email && (
-    <p>✉ <a href={`mailto:${p.email}`} className="link">{p.email}</a></p>
-  )}
+            <div className="flex items-center gap-5">
 
-  {p.location && <p>📍 {p.location}</p>}
-</div>
+              {p.linkedin && (
+                <a
+                  href={p.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="hover:text-[var(--g2)] transition"
+                >
+                  <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
+                    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.56V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z"/>
+                  </svg>
+                </a>
+              )}
 
-      <div className="min-w-0">
-  <ContactForm email={p.email || ""} />
-</div>
+              {p.github && (
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="hover:text-[var(--g2)] transition"
+                >
+                  <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
+                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.04 3.53 1.45.1-.73.39-1.22.7-1.5-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+                  </svg>
+                </a>
+              )}
 
-    </div>
+            </div>
 
-    <p className="mt-5 text-center text-sm text-soft">
-      © {new Date().getFullYear()} {p.name}. All rights reserved.
-    </p>
+            {p.phone && <p>☎ {p.phone}</p>}
 
-  </div>
-</section>
+            {p.email && (
+              <p>
+                ✉ <a href={`mailto:${p.email}`} className="link">{p.email}</a>
+              </p>
+            )}
+
+            {p.location && <p>📍 {p.location}</p>}
+
+          </div>
+
+          {/* RIGHT: CONTACT FORM */}
+          <div className="min-w-0">
+            <ContactForm email={p.email || ""} />
+          </div>
+
+        </div>
+
+        <p className="mt-5 text-center text-sm text-soft">
+          © {new Date().getFullYear()} {p.name}. All rights reserved.
+        </p>
+
+      </div>
+    </section>
+  );
+}
