@@ -6,6 +6,7 @@ import { Lab } from "./Lab";
 import { Projects } from "./Projects";
 import { Proof } from "./Proof";
 import { SkillMap } from "./SkillMap";
+import ContactForm from "./ContactForm";
 
 /** The whole home page. The dashboard preview uses this same component, so the preview is exact. */
 export function Site({ content: c }: { content: Content }) {
@@ -709,28 +710,7 @@ function Extra({ section }: { section: Content["custom"][number] }) {
 function Contact({ c }: { c: Content }) {
   const p = c.profile;
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    const name = String(data.get("name") || "");
-    const email = String(data.get("email") || "");
-    const subject = String(data.get("subject") || "");
-    const message = String(data.get("message") || "");
-
-    const body = `
-Name: ${name}
-Email: ${email}
-
-${message}
-    `;
-
-    window.location.href =
-      `mailto:${p.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }
-
+ <ContactForm email={p.email || ""} />
   return (
     <section
       id="contact"
