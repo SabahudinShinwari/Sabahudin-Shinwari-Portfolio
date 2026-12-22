@@ -186,13 +186,22 @@ function ExperienceJourney({
     "var(--g5)",
   ];
 
-  const extraDetails = [
-    "Connected applications to MySQL databases and implemented email-based password recovery.",
-    "Helped maintain organised communication and support student and community activities.",
-    "Supported participants in engaging with STEM activities and educational experiences.",
-    "Contributed to day-to-day administration by keeping information organised and assisting community programmes.",
-    "Prepared learning materials and supported students in understanding their lessons.",
-  ];
+  const descriptions: Record<string, string> = {
+    "Full Stack Development Intern":
+      "Developed web applications, REST APIs, MySQL database integrations and user authentication systems.",
+
+    "Secretary":
+      "Managed official records, correspondence, student activities and community events.",
+
+    "Facilitator, National Level STEM Carnival 2024":
+      "Encouraged STEM learning and received a Certificate of Appreciation from the Ministry of Education Malaysia.",
+
+    "Computer Operator and Administrative Officer":
+      "Managed data entry, administrative records and supported community programmes.",
+
+    "Volunteer Teacher":
+      "Delivered lessons, supported students' learning and prepared educational materials.",
+  };
 
   const positions = [
     [180, 24],
@@ -203,10 +212,10 @@ function ExperienceJourney({
   ];
 
   return (
-    <div className="flex flex-col items-center gap-8">
+    <div className="w-full rounded-2xl border border-line bg-surface p-4 sm:p-5">
 
       {/* Professional Journey Orbit */}
-      <div className="w-full max-w-[340px] mx-auto">
+      <div className="mx-auto mb-4 w-full max-w-[300px]">
         <svg
           viewBox="0 0 360 300"
           className="w-full"
@@ -252,41 +261,57 @@ function ExperienceJourney({
             cx="180"
             cy="145"
             r="53"
-            fill="var(--surface)"
+            fill="var(--bg)"
             stroke="var(--g2)"
             strokeWidth="2"
           />
 
           <text
             x="180"
-            y="139"
+            y="130"
             textAnchor="middle"
             className="fill-ink"
             fontSize="12"
             fontWeight="700"
           >
-            MY PROFESSIONAL
+            MY
           </text>
 
           <text
             x="180"
-            y="157"
+            y="147"
             textAnchor="middle"
             className="fill-ink"
-            fontSize="13"
+            fontSize="11"
+            fontWeight="700"
+          >
+            PROFESSIONAL
+          </text>
+
+          <text
+            x="180"
+            y="164"
+            textAnchor="middle"
+            className="fill-ink"
+            fontSize="12"
             fontWeight="700"
           >
             JOURNEY
           </text>
 
           {positions.slice(0, items.length).map(([x, y], i) => (
-            <a key={`node-${i}`} href={`#experience-card-${i}`}>
+            <a
+              key={`node-${i}`}
+              href={`#experience-card-${i}`}
+              aria-label={items[i].title}
+            >
               <circle
                 cx={x}
                 cy={y}
                 r="19"
                 fill={colors[i % colors.length]}
               />
+
               <text
                 x={x}
                 y={y + 4}
@@ -302,8 +327,8 @@ function ExperienceJourney({
         </svg>
       </div>
 
-      {/* Experience Cards */}
-      <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
+      {/* Compact Experience Cards */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {items.map((e, i) => {
           const color = colors[i % colors.length];
           const isVolunteer = i >= volunteerStart;
@@ -312,22 +337,22 @@ function ExperienceJourney({
             <article
               id={`experience-card-${i}`}
               key={i}
-              className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="scroll-mt-24 rounded-xl border border-line bg-[var(--bg)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
               style={{
-                borderTopWidth: "3px",
+                borderTopWidth: "2px",
                 borderTopColor: color,
               }}
             >
-              <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <span
-                  className="text-sm font-bold"
+                  className="text-xs font-bold"
                   style={{ color }}
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  {String(i + 1).padStart(2, "0")} · {e.date}
                 </span>
 
                 <span
-                  className="rounded-full border px-3 py-1 text-xs font-semibold"
+                  className="rounded-full border px-2 py-0.5 text-xs font-medium"
                   style={{
                     color,
                     borderColor: color,
@@ -337,48 +362,29 @@ function ExperienceJourney({
                 </span>
               </div>
 
-              <h3 className="text-xl font-semibold leading-snug">
+              <h3 className="text-base font-semibold leading-snug">
                 {e.title}
               </h3>
 
-              <p className="mt-2 text-sm text-soft">
+              <p className="mt-1 text-xs text-soft">
                 {[e.org, isVolunteer ? "" : e.place]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
 
-              <p
-                className="mt-2 text-xs font-semibold"
-                style={{ color }}
-              >
-                {e.date}
-              </p>
-
-              <div className="my-4 border-t border-line" />
-
-              {e.points.length > 0 && (
-                <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-soft marker:text-soft">
-                  {e.points.map((point, n) => (
-                    <li key={n}>{point}</li>
-                  ))}
-                </ul>
-              )}
-
-              <p className="mt-3 text-sm leading-relaxed text-soft">
-                {extraDetails[i] || ""}
+              <p className="mt-2 text-sm leading-relaxed text-soft">
+                {descriptions[e.title] || e.points.join(" ")}
               </p>
 
               {e.link && (
-                <p className="mt-4 font-semibold">
-                  <a
-                    className="link"
-                    href={e.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open link
-                  </a>
-                </p>
+                <a
+                  className="link mt-2 inline-block text-xs font-semibold"
+                  href={e.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open link
+                </a>
               )}
             </article>
           );
@@ -387,7 +393,6 @@ function ExperienceJourney({
     </div>
   );
 }
-
 
 function Timeline({
   items,
