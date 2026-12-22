@@ -1,12 +1,13 @@
 
 "use client";
 
+import type { FormEvent } from "react";
+
 export default function ContactForm({ email }: { email: string }) {
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
 
     const name = String(data.get("name") || "");
     const sender = String(data.get("email") || "");
@@ -31,25 +32,36 @@ export default function ContactForm({ email }: { email: string }) {
         </p>
       </div>
 
-      <input name="name" type="text" placeholder="Your Name"
-        required className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none focus:border-[var(--g2)]" />
+      <input type="text" name="name" placeholder="Your Name"
+        required
+        className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+      />
 
-      <input name="email" type="email" placeholder="Your Email"
-        required className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none focus:border-[var(--g2)]" />
+      <input type="email" name="email" placeholder="Your Email"
+        required
+        className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+      />
 
-      <input name="subject" type="text" placeholder="Subject"
-        required className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none focus:border-[var(--g2)]" />
+      <input type="text" name="subject" placeholder="Subject"
+        required
+        className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+      />
 
-      <textarea name="message" placeholder="Your Message" rows={6}
-        required className="w-full flex-1 resize-y rounded-xl border border-line bg-bg px-4 py-4 outline-none focus:border-[var(--g2)]" />
+      <textarea name="message" placeholder="Your Message"
+        rows={6}
+        required
+        className="w-full flex-1 resize-y rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+      />
 
       <button type="submit"
-        className="w-full rounded-xl bg-[var(--g2)] px-6 py-4 font-bold text-[#102033] transition hover:opacity-90">
+        className="w-full rounded-xl bg-[var(--g2)] px-6 py-4 font-bold text-[#102033] transition hover:opacity-90 hover:-translate-y-0.5"
+      >
         Send Message →
       </button>
 
       <p className="text-xs text-soft">
-        Submitting opens your default email application.
+        Submitting opens your default email application
+        with your message prepared for sending.
       </p>
     </form>
   );
