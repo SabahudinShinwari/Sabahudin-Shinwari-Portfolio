@@ -395,121 +395,207 @@ function ExperienceJourney({
 }
 
 
+
 function Timeline({
   items,
 }: {
   items: Content["experience"];
 }) {
+  const colors = [
+    "var(--g1)",
+    "var(--g2)",
+    "var(--g3)",
+  ];
+
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-7">
+    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
 
-      {/* Education Icon */}
-      <div className="absolute right-5 top-5 flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-bg sm:right-7 sm:top-7 sm:h-16 sm:w-16">
-        <svg
-          viewBox="0 0 48 48"
-          fill="none"
-          className="h-9 w-9 sm:h-10 sm:w-10"
-          aria-hidden="true"
-        >
-          <path
-            d="M7 11.5C13 9 19 10 24 14V39C19 35 13 34 7 36V11.5Z"
-            stroke="var(--g2)"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M41 11.5C35 9 29 10 24 14V39C29 35 35 34 41 36V11.5Z"
-            stroke="var(--g2)"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M13 17L19 18M13 22L19 23M29 18L35 17M29 23L35 22"
-            stroke="var(--g2)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M34 7L39 12L27 25L22 27L24 22L34 7Z"
-            fill="var(--g1)"
-            stroke="var(--g1)"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
 
-      {/* Education Cards */}
-      <div className="grid grid-cols-1 gap-4 pr-0 sm:pr-20">
-        {items.map((e, i) => {
-          const colors = [
-            "var(--g1)",
-            "var(--g2)",
-            "var(--g3)",
-          ];
+        {/* LEFT: EDUCATION CARDS */}
+        <div className="flex flex-col gap-4">
+          {items.map((e, i) => {
+            const color = colors[i % colors.length];
 
-          const color = colors[i % colors.length];
-
-          return (
-            <article
-              key={i}
-              className="rounded-xl border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              style={{
-                borderLeftWidth: "3px",
-                borderLeftColor: color,
-              }}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span
-                  className="text-sm font-bold"
-                  style={{ color }}
-                >
-                  {e.date}
-                </span>
-
-                <span className="text-xs font-semibold text-soft">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-
-              <h3 className="mt-3 text-lg font-semibold leading-snug">
-                {e.title}
-              </h3>
-
-              <p className="mt-1 text-sm text-soft">
-                {e.org}
-                {e.place ? ` · ${e.place}` : ""}
-              </p>
-
-              {e.points.length > 0 && (
-                <div className="mt-3 text-sm leading-relaxed text-soft">
-                  {e.points.map((point, n) => (
-                    <p key={n} className="mb-1">
-                      {point}
-                    </p>
-                  ))}
-                </div>
-              )}
-
-              {e.link && (
-                <p className="mt-3 font-semibold">
-                  <a
-                    className="link"
-                    href={e.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+            return (
+              <article
+                key={i}
+                className="rounded-xl border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                style={{
+                  borderLeftWidth: "3px",
+                  borderLeftColor: color,
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="text-sm font-bold"
+                    style={{ color }}
                   >
-                    View details
-                  </a>
+                    {e.date}
+                  </span>
+
+                  <span className="text-xs font-semibold text-soft">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 text-lg font-semibold leading-snug">
+                  {e.title}
+                </h3>
+
+                <p className="mt-1 text-sm text-soft">
+                  {e.org}
+                  {e.place ? ` · ${e.place}` : ""}
                 </p>
-              )}
-            </article>
-          );
-        })}
+
+                {e.points.map((point, n) => (
+                  <p
+                    key={n}
+                    className="mt-3 text-sm leading-relaxed text-soft"
+                  >
+                    {point}
+                  </p>
+                ))}
+              </article>
+            );
+          })}
+        </div>
+
+        {/* RIGHT: ANIMATED EDUCATION ILLUSTRATION */}
+        <div className="flex min-h-[420px] items-center justify-center overflow-hidden rounded-xl border border-line bg-bg lg:min-h-full">
+
+          <style>{`
+            @keyframes bookFloat {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-12px); }
+            }
+
+            @keyframes penMove {
+              0%, 100% { transform: rotate(-8deg) translateY(0); }
+              50% { transform: rotate(2deg) translateY(-8px); }
+            }
+
+            .education-book {
+              animation: bookFloat 4s ease-in-out infinite;
+            }
+
+            .education-pen {
+              transform-origin: 310px 105px;
+              animation: penMove 2.5s ease-in-out infinite;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+              .education-book,
+              .education-pen {
+                animation: none;
+              }
+            }
+          `}</style>
+
+          <svg
+            viewBox="0 0 420 390"
+            className="w-full max-w-[440px] p-5 sm:p-8"
+            fill="none"
+            role="img"
+            aria-label="Animated open notebook and pen illustration"
+          >
+            <g className="education-book">
+
+              {/* Book pages */}
+              <path
+                d="M55 120 Q125 85 210 125 L210 305 Q130 265 55 295 Z"
+                fill="var(--surface)"
+                stroke="var(--g2)"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+
+              <path
+                d="M365 120 Q295 85 210 125 L210 305 Q290 265 365 295 Z"
+                fill="var(--surface)"
+                stroke="var(--g2)"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+
+              {/* Book spine */}
+              <path
+                d="M210 125 V305"
+                stroke="var(--g2)"
+                strokeWidth="3"
+              />
+
+              {/* Page details */}
+              <g
+                stroke="var(--soft)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                opacity=".7"
+              >
+                <path d="M85 155 Q140 140 180 160" />
+                <path d="M85 185 Q140 170 180 190" />
+                <path d="M85 215 Q140 200 180 220" />
+                <path d="M240 160 Q290 140 335 155" />
+                <path d="M240 190 Q290 170 335 185" />
+                <path d="M240 220 Q290 200 335 215" />
+              </g>
+
+              {/* Book bottom */}
+              <path
+                d="M55 295 Q130 265 210 305 Q290 265 365 295"
+                stroke="var(--g2)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+
+            </g>
+
+            {/* Animated pen */}
+            <g className="education-pen">
+              <path
+                d="M285 65 L320 30 L345 55 L310 90 Z"
+                fill="var(--g1)"
+                stroke="var(--g1)"
+                strokeWidth="2"
+              />
+
+              <path
+                d="M310 90 L285 115 L285 65 Z"
+                fill="var(--g2)"
+                stroke="var(--g2)"
+                strokeWidth="2"
+              />
+
+              <path
+                d="M285 115 L285 65"
+                stroke="var(--ink)"
+                strokeWidth="2"
+              />
+
+              <path
+                d="M320 30 L345 55"
+                stroke="var(--ink)"
+                strokeWidth="2"
+              />
+            </g>
+
+            {/* Decorative sparkles */}
+            <g fill="var(--g1)">
+              <path d="M85 75 L90 90 L105 95 L90 100 L85 115 L80 100 L65 95 L80 90 Z" />
+              <path d="M340 165 L344 176 L355 180 L344 184 L340 195 L336 184 L325 180 L336 176 Z" />
+            </g>
+
+            <circle cx="75" cy="240" r="5" fill="var(--g2)" />
+            <circle cx="350" cy="250" r="5" fill="var(--g1)" />
+
+          </svg>
+        </div>
+
       </div>
     </div>
   );
 }
+
 
 function Skills({ groups }: { groups: Content["skills"] }) {
   return (
