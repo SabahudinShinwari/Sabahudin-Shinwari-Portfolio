@@ -394,35 +394,122 @@ function ExperienceJourney({
   );
 }
 
+
 function Timeline({
   items,
-  volunteerStart = Infinity,
 }: {
   items: Content["experience"];
-  volunteerStart?: number;
 }) {
   return (
-    <ol className="flex flex-col gap-12">
-      {items.map((e, i) => (
-        <li key={i} className="grid gap-x-12 gap-y-1 lg:grid-cols-[13rem_minmax(0,1fr)]">
-          <p className="text-soft lg:pt-0.5">{e.date}</p>
-          <div className="max-w-[46rem]">
-            <h3 className="text-[1.35rem] font-semibold leading-snug">{e.title}</h3>
-            <p className="mt-1 text-soft">
-  {[e.org, i >= volunteerStart ? "Volunteer" : e.place]
-    .filter(Boolean)
-    .join(" · ")}
-</p>
-            {e.points.length === 1 && <p className="mt-3">{e.points[0]}</p>}
-            {e.points.length > 1 && <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-soft">{e.points.map((t, n) => <li key={n}>{t}</li>)}</ul>}
-            {e.link && <p className="mt-3 font-semibold"><a className="link" href={e.link} target="_blank" rel="noopener noreferrer">Open link</a></p>}
-          </div>
-        </li>
-      ))}
-    </ol>
+    <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-7">
+
+      {/* Education Icon */}
+      <div className="absolute right-5 top-5 flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-bg sm:right-7 sm:top-7 sm:h-16 sm:w-16">
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          className="h-9 w-9 sm:h-10 sm:w-10"
+          aria-hidden="true"
+        >
+          <path
+            d="M7 11.5C13 9 19 10 24 14V39C19 35 13 34 7 36V11.5Z"
+            stroke="var(--g2)"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M41 11.5C35 9 29 10 24 14V39C29 35 35 34 41 36V11.5Z"
+            stroke="var(--g2)"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M13 17L19 18M13 22L19 23M29 18L35 17M29 23L35 22"
+            stroke="var(--g2)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M34 7L39 12L27 25L22 27L24 22L34 7Z"
+            fill="var(--g1)"
+            stroke="var(--g1)"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+
+      {/* Education Cards */}
+      <div className="grid grid-cols-1 gap-4 pr-0 sm:pr-20">
+        {items.map((e, i) => {
+          const colors = [
+            "var(--g1)",
+            "var(--g2)",
+            "var(--g3)",
+          ];
+
+          const color = colors[i % colors.length];
+
+          return (
+            <article
+              key={i}
+              className="rounded-xl border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              style={{
+                borderLeftWidth: "3px",
+                borderLeftColor: color,
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className="text-sm font-bold"
+                  style={{ color }}
+                >
+                  {e.date}
+                </span>
+
+                <span className="text-xs font-semibold text-soft">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <h3 className="mt-3 text-lg font-semibold leading-snug">
+                {e.title}
+              </h3>
+
+              <p className="mt-1 text-sm text-soft">
+                {e.org}
+                {e.place ? ` · ${e.place}` : ""}
+              </p>
+
+              {e.points.length > 0 && (
+                <div className="mt-3 text-sm leading-relaxed text-soft">
+                  {e.points.map((point, n) => (
+                    <p key={n} className="mb-1">
+                      {point}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              {e.link && (
+                <p className="mt-3 font-semibold">
+                  <a
+                    className="link"
+                    href={e.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View details
+                  </a>
+                </p>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
   );
 }
-
 
 function Skills({ groups }: { groups: Content["skills"] }) {
   return (
