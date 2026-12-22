@@ -23,7 +23,7 @@ export default function ContactForm({ email }: { email: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-full flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-7"
+      className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-5 sm:p-6"
     >
       <div>
         <h3 className="text-xl font-bold">Send Me a Message</h3>
@@ -34,7 +34,7 @@ export default function ContactForm({ email }: { email: string }) {
 
       <input type="text" name="name" placeholder="Your Name"
         required
-        className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+        className="w-full rounded-xl border border-line bg-bg px-4 py-2 outline-none transition focus:border-[var(--g2)]"
       />
 
       <input type="email" name="email" placeholder="Your Email"
@@ -48,13 +48,13 @@ export default function ContactForm({ email }: { email: string }) {
       />
 
       <textarea name="message" placeholder="Your Message"
-        rows={6}
+        rows={2.5}
         required
-        className="w-full flex-1 resize-y rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
+        className="w-full min-h-[90px] resize-y rounded-xl border border-line bg-bg px-4 py-3 outline-none transition focus:border-[var(--g2)]"
       />
 
       <button type="submit"
-        className="w-full rounded-xl bg-[var(--g2)] px-6 py-4 font-bold text-[#102033] transition hover:opacity-90 hover:-translate-y-0.5"
+        className="w-full rounded-xl bg-[var(--g2)] px-6 py-3 font-bold text-[#102033] transition hover:opacity-90 hover:-translate-y-0.5"
       >
         Send Message →
       </button>
