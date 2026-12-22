@@ -66,13 +66,13 @@ export function Header({
         {/* DESKTOP NAVIGATION */}
         <nav
           aria-label="Main"
-          className="hidden items-center gap-2 lg:flex"
+         className="hidden items-center gap-2 lg:flex"
         >
           {links.map((l) => (
             <a
               key={l.id}
               href={`${home}#${l.id}`}
-              className="wiggle rounded-full px-5 py-3 text-xl font-semibold text-soft transition-all duration-300 hover:bg-surface hover:text-teal-400 hover:shadow-sm"
+              className="wiggle whitespace-nowrap rounded-full px-4 py-2 text-lg font-medium text-soft transition-all duration-300 hover:bg-surface hover:text-teal-400 hover:shadow-sm"
             >
               {l.title}
             </a>
