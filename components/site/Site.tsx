@@ -753,7 +753,7 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="LinkedIn"
         title="LinkedIn"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <FaLinkedin className="h-9 w-9" />
+        <FaLinkedin className="h-9 w-9 text-[#0A66C2]" />
       </a>
     )}
 
@@ -771,9 +771,10 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="Resume"
         title="Resume (PDF)"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <span className="flex items-center gap-2">
-  <FaFilePdf className="h-9 w-9 text-red-500" />
-  <span className="text-sm font-semibold">Resume</span>
+       <span className="flex h-11 w-12 flex-col items-center justify-center gap-1 rounded-md bg-red-500 text-white shadow-sm">
+  <span className="text-[8px] font-extrabold">RESUME</span>
+  <span className="h-0.5 w-7 rounded bg-white" />
+  <span className="h-0.5 w-6 rounded bg-white" />
 </span>
       </a>
     )}
@@ -783,9 +784,10 @@ function Contact({ c }: { c: Content }) {
         rel="noopener noreferrer" aria-label="Full CV"
         title="Full CV (PDF)"
         className="transition hover:text-[var(--g2)] hover:-translate-y-1">
-        <span className="flex items-center gap-2">
-  <FaFileAlt className="h-9 w-9 text-blue-500" />
-  <span className="text-sm font-semibold">CV</span>
+       <span className="flex h-11 w-12 flex-col items-center justify-center gap-1 rounded-md bg-blue-500 text-white shadow-sm">
+  <span className="text-sm font-extrabold">CV</span>
+  <span className="h-0.5 w-7 rounded bg-white" />
+  <span className="h-0.5 w-6 rounded bg-white" />
 </span>
       </a>
     )}
