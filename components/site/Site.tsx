@@ -710,7 +710,7 @@ function Extra({ section }: { section: Content["custom"][number] }) {
 function Contact({ c }: { c: Content }) {
   const p = c.profile;
 
- <ContactForm email={p.email || ""} />
+
   return (
     <section
       id="contact"
@@ -818,77 +818,21 @@ function Contact({ c }: { c: Content }) {
 
           </div>
 
-          {/* RIGHT: CONTACT FORM */}
-          <div className="p-5 sm:p-8 lg:p-10">
+    
 
-            <form
-              onSubmit={handleSubmit}
-              className="flex h-full flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-7"
-            >
+         
+{/* RIGHT: CONTACT FORM */}
+<div className="p-5 sm:p-8 lg:p-10">
+  <ContactForm email={p.email || ""} />
+</div>
+</div>
 
-              <div>
-                <h3 className="text-xl font-bold">
-                  Send Me a Message
-                </h3>
-                <p className="mt-2 text-sm text-soft">
-                  Have a question or opportunity? Let's talk.
-                </p>
-              </div>
+<p className="mt-10 text-center text-sm text-soft">
+  © {new Date().getFullYear()} {p.name}. All rights reserved.
+</p>
 
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                required
-                className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                required
-                className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
-              />
-
-              <input
-                type="text"
-                name="subject"
-                placeholder="Subject"
-                required
-                className="w-full rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
-              />
-
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                rows={6}
-                required
-                className="w-full flex-1 resize-y rounded-xl border border-line bg-bg px-4 py-4 outline-none transition focus:border-[var(--g2)]"
-              />
-
-              <button
-                type="submit"
-                className="w-full rounded-xl bg-[var(--g2)] px-6 py-4 font-bold text-[#102033] transition hover:opacity-90 hover:-translate-y-0.5"
-              >
-                Send Message →
-              </button>
-
-              <p className="text-xs text-soft">
-                Submitting opens your default email application
-                with your message prepared for sending.
-              </p>
-
-            </form>
-
-          </div>
-        </div>
-
-        <p className="mt-10 text-center text-sm text-soft">
-          © {new Date().getFullYear()} {p.name}. All rights reserved.
-        </p>
-
-      </div>
-    </section>
-  );
+</div>
+</section>
+);
 }
+
