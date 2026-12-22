@@ -258,13 +258,13 @@ function ExperienceJourney({
           ))}
 
           <circle
-            cx="180"
-            cy="145"
-            r="53"
-            fill="var(--bg)"
-            stroke="var(--g2)"
-            strokeWidth="2"
-          />
+  cx="180"
+  cy="145"
+  r="53"
+  fill="var(--surface)"
+  stroke="var(--g2)"
+  strokeWidth="2"
+/>
 
           <text
             x="180"
