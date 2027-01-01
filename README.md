@@ -88,3 +88,9 @@ Open http://localhost:3000. To use the dashboard at `/admin`, copy `.env.example
 - Website: https://sabahudin-shinwari.vercel.app
 - LinkedIn: https://www.linkedin.com/in/sabahudinshinwari
 - Email: sabahudinshinwari@gmail.com
+## Author
+
+Sabahudin Shinwari, Computer Science (Data Science) student at Albukhary International University, Malaysia.
+
+- Portfolio: https://sabahudin-shinwari.vercel.app
+- GitHub: https://github.com/SabahudinShinwari
