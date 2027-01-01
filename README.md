@@ -4,7 +4,7 @@ My personal portfolio, with a dashboard for updating it without code and a K-Mea
 
 **[View the live site](https://sabahudin-shinwari.vercel.app)**
 
-![Portfolio preview](https://sabahudin-shinwari.vercel.app/opengraph-image)
+![Portfolio preview](portfolio-screenshot.png)
 
 ## Features
 
@@ -59,9 +59,7 @@ Open http://localhost:3000. To use the dashboard at `/admin`, copy `.env.example
 2. Create a Vercel Blob store with **Public** access and connect it to the project.
 3. Redeploy, then sign in at `/admin` and replace the content with your own.
 
-## About this project
 
-Developed with AI assistance (Claude). The content, project work and deployment are mine.
 
 ## Contact
 
