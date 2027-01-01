@@ -22,6 +22,8 @@ My personal portfolio, with a dashboard for updating it without code and a K-Mea
 | --- | --- |
 | ![Projects](screenshot-projects.png) | ![K-Means demo](screenshot-kmeans-demo.png) |
 
+**Mobile view**
+
 <img src="screenshot-mobile.png" width="260" alt="Mobile view">
 
 ## Features
