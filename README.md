@@ -6,6 +6,14 @@ My personal portfolio, with a dashboard for updating it without code and a K-Mea
 
 ![Portfolio preview](portfolio-screenshot.png)
 
+
+## Screenshots
+
+| Projects | K-Means demo |
+| --- | --- |
+| ![Projects](screenshot-projects.png) | ![K-Means demo](screenshot-kmeans-demo.png) |
+
+<img src="screenshot-mobile.png" width="260" alt="Mobile view">
 ## Features
 
 - **Live K-Means demo:** choose the number of groups, watch the centres move, and compare results with an elbow chart and silhouette score. The algorithm is written in TypeScript without a machine learning library.
