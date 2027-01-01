@@ -4,6 +4,15 @@ My personal portfolio, with a dashboard for updating it without code and a K-Mea
 
 **[View the live site](https://sabahudin-shinwari.vercel.app)**
 
+## Contents
+
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Built with](#built-with)
+- [How it works](#how-it-works)
+- [Project structure](#project-structure)
+- [Run it locally](#run-it-locally)
+
 ![Portfolio preview](portfolio-screenshot.png)
 
 
